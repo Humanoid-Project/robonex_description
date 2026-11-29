@@ -303,15 +303,15 @@
     ],
     "l_shoulder_roll_joint": [
       -0.785398,
-      0.785398
+      0.13439
     ],
     "l_shoulder_yaw_joint": [
-      -0.785398,
+      -0.506145,
       0.785398
     ],
     "l_elbow_joint": [
-      -0.785398,
-      0.785398
+      -0.610865,
+      0.605629
     ],
     "l_wrist_yaw_joint": [
       -0.785398,
@@ -322,32 +322,32 @@
       1.745329
     ],
     "r_shoulder_roll_joint": [
-      -0.785398,
+      -0.13439,
       0.785398
     ],
     "r_shoulder_yaw_joint": [
       -0.785398,
-      0.785398
+      0.506145
     ],
     "r_elbow_joint": [
-      -0.785398,
-      0.785398
+      -0.605629,
+      0.610865
     ],
     "r_wrist_yaw_joint": [
       -0.785398,
       0.785398
     ],
-    "neck_pitch_joint": [
-      -1.27409,
-      1.27409
-    ],
     "neck_yaw_joint": [
       -0.523599,
       0.523599
+    ],
+    "neck_pitch_joint": [
+      -0.324631,
+      0.591667
     ]
   },
   "provisional_limits_note": "robonex-common 2.4.0 command limits (2026-11-18; left, right mirrored; crank angles for knee and ankles): measured mechanical stops of the Ver.2-4 robot hung on the stand and moved by hand (2026-11-17), tighter leg, minus 1 deg: hip yaw -45.8..+43.5, pitch -88.2..+112.8, roll -144.0..+12.9, knee crank -62.6..0 (straight end kept at 0: the four-bar dead centre is at +6.17, stop +4.2); ankle upper -37.6..+29.0, lower -34.0..+27.1 (toe-up and lower floor from the 2026-11-17 walking run extremes minus 1 deg, the other sides from the partner-held stops) with a coupled foot roll limit of 12 deg. Stop limits (real-hardware stop checks only) are in robonex-common STOP_LIMITS_DEG. The CAD meshes disagree with the measured knee and hip pitch ranges (no self-collision in sim)",
-  "upper_body_limits_note": "neck_pitch_joint is fixed at 0 rad in the MuJoCo and Isaac models (head_link attached at 0 deg); the URDF keeps the package revolute limits (Ver.2 max). shoulder and elbow entries are robonex-common AUXILIARY_JOINTS placeholders, unused by edu",
+  "upper_body_limits_note": "neck_pitch_joint is fixed at 0 rad in the MuJoCo and Isaac models (head_link attached at 0 deg); the URDF keeps the package revolute limits (Ver.2 max). shoulder, elbow and wrist entries are robonex-common limits by motor ID (since 2.8.0 partly the Ver.3 CAD ranges), unused by edu",
   "upper_body_default_pos": {
     "l_shoulder_pitch_joint": 0.0,
     "l_shoulder_roll_joint": 0.0,
@@ -359,7 +359,7 @@
     "r_shoulder_yaw_joint": 0.0,
     "r_elbow_joint": 0.0,
     "r_wrist_yaw_joint": 0.0,
-    "neck_pitch_joint": 0.0,
-    "neck_yaw_joint": 0.0
+    "neck_yaw_joint": 0.0,
+    "neck_pitch_joint": 0.0
   }
 }

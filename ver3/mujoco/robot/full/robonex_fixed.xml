@@ -293,28 +293,28 @@
         <geom type="mesh" mesh="rs10p_left_shoulder_roll" pos="0 0 0" class="visual"/>
         <geom type="mesh" mesh="rs10p_left_shoulder_roll" pos="0 0 0" class="collision"/>
         <body name="left_shoulder_roll_link" pos="0.0401 0.0561 -0.01">
-          <joint name="left_shoulder_roll_joint" type="hinge" axis="-1 0 0" range="-0.785398 0.785398" class="act"/>
+          <joint name="left_shoulder_roll_joint" type="hinge" axis="-1 0 0" range="-0.785398 0.13439" armature="0.00625" frictionloss="0" damping="0" class="act"/>
           <inertial pos="-0.040686 -0.000354 -0.0741" mass="0.552" fullinertia="0.00065322 0.00091073 0.0005226 1.1e-07 1.903e-05 -5.02e-06"/>
           <geom type="mesh" mesh="left_shoulder_roll_link" pos="0 0 0" class="visual"/>
           <geom type="mesh" mesh="left_shoulder_roll_link" pos="0 0 0" class="collision"/>
           <geom type="mesh" mesh="rs00_left_shoulder_yaw" pos="0 0 0" class="visual"/>
           <geom type="mesh" mesh="rs00_left_shoulder_yaw" pos="0 0 0" class="collision"/>
           <body name="left_shoulder_yaw_link" pos="-0.0401 0 -0.114765">
-            <joint name="left_shoulder_yaw_joint" type="hinge" axis="0 0 1" range="-0.785398 0.785398" class="act"/>
+            <joint name="left_shoulder_yaw_joint" type="hinge" axis="0 0 1" range="-0.506145 0.785398" armature="0.001" frictionloss="0" damping="0" class="act"/>
             <inertial pos="-1.5e-05 -0.002721 -0.035484" mass="0.377" fullinertia="0.00018773 0.00018935 0.00017045 -1.9e-07 -2.7e-07 -5.14e-06"/>
             <geom type="mesh" mesh="left_shoulder_yaw_link" pos="0 0 0" class="visual"/>
             <geom type="mesh" mesh="left_shoulder_yaw_link" pos="0 0 0" class="collision"/>
             <geom type="mesh" mesh="rs00_left_elbow" pos="0 0 0" class="visual"/>
             <geom type="mesh" mesh="rs00_left_elbow" pos="0 0 0" class="collision"/>
             <body name="left_elbow_link" pos="0 0.021 -0.0375">
-              <joint name="left_elbow_joint" type="hinge" axis="0 -1 0" range="-0.785398 0.785398" class="act"/>
+              <joint name="left_elbow_joint" type="hinge" axis="0 -1 0" range="-0.610865 0.605629" armature="0.001" frictionloss="0" damping="0" class="act"/>
               <inertial pos="0.101455 -0.009898 0" mass="0.277" fullinertia="0.00012139 0.00039932 0.00042541 7.119e-05 0 0"/>
               <geom type="mesh" mesh="left_elbow_link" pos="0 0 0" class="visual"/>
               <geom type="mesh" mesh="left_elbow_link" pos="0 0 0" class="collision"/>
               <geom type="mesh" mesh="rs05_left_wrist_roll" pos="0 0 0" class="visual"/>
               <geom type="mesh" mesh="rs05_left_wrist_roll" pos="0 0 0" class="collision"/>
               <body name="left_wrist_roll_link" pos="0.1354 -0.0175 0">
-                <joint name="left_wrist_roll_joint" type="hinge" axis="-1 0 0" range="-0.785398 0.785398" class="act"/>
+                <joint name="left_wrist_roll_joint" type="hinge" axis="-1 0 0" range="-0.785398 0.785398" armature="0.0007" frictionloss="0" damping="0" class="act"/>
                 <inertial pos="0.054238 0.001289 0.001708" mass="0.08" fullinertia="2.747e-05 0.00013895 0.00012323 -4.15e-06 -2.2e-07 1.12e-06"/>
                 <geom type="mesh" mesh="left_wrist_roll_link" pos="0 0 0" class="visual"/>
                 <geom type="mesh" mesh="left_wrist_roll_link" pos="0 0 0" class="collision"/>
@@ -333,28 +333,28 @@
         <geom type="mesh" mesh="rs10p_right_shoulder_roll" pos="0 0 0" class="visual"/>
         <geom type="mesh" mesh="rs10p_right_shoulder_roll" pos="0 0 0" class="collision"/>
         <body name="right_shoulder_roll_link" pos="0.0401 -0.0561 -0.01">
-          <joint name="right_shoulder_roll_joint" type="hinge" axis="-1 0 0" range="-0.785398 0.785398" class="act"/>
+          <joint name="right_shoulder_roll_joint" type="hinge" axis="-1 0 0" range="-0.13439 0.785398" armature="0.00625" frictionloss="0" damping="0" class="act"/>
           <inertial pos="-0.040686 0.000354 -0.0741" mass="0.552" fullinertia="0.00065322 0.00091073 0.0005226 -1.1e-07 1.903e-05 5.02e-06"/>
           <geom type="mesh" mesh="right_shoulder_roll_link" pos="0 0 0" class="visual"/>
           <geom type="mesh" mesh="right_shoulder_roll_link" pos="0 0 0" class="collision"/>
           <geom type="mesh" mesh="rs00_right_shoulder_yaw" pos="0 0 0" class="visual"/>
           <geom type="mesh" mesh="rs00_right_shoulder_yaw" pos="0 0 0" class="collision"/>
           <body name="right_shoulder_yaw_link" pos="-0.0401 0 -0.114765">
-            <joint name="right_shoulder_yaw_joint" type="hinge" axis="0 0 1" range="-0.785398 0.785398" class="act"/>
+            <joint name="right_shoulder_yaw_joint" type="hinge" axis="0 0 1" range="-0.785398 0.506145" armature="0.001" frictionloss="0" damping="0" class="act"/>
             <inertial pos="-1.5e-05 0.002721 -0.035484" mass="0.377" fullinertia="0.00018773 0.00018935 0.00017045 1.9e-07 -2.7e-07 5.14e-06"/>
             <geom type="mesh" mesh="right_shoulder_yaw_link" pos="0 0 0" class="visual"/>
             <geom type="mesh" mesh="right_shoulder_yaw_link" pos="0 0 0" class="collision"/>
             <geom type="mesh" mesh="rs00_right_elbow" pos="0 0 0" class="visual"/>
             <geom type="mesh" mesh="rs00_right_elbow" pos="0 0 0" class="collision"/>
             <body name="right_elbow_link" pos="0 -0.021 -0.0375">
-              <joint name="right_elbow_joint" type="hinge" axis="0 1 0" range="-0.785398 0.785398" class="act"/>
+              <joint name="right_elbow_joint" type="hinge" axis="0 1 0" range="-0.605629 0.610865" armature="0.001" frictionloss="0" damping="0" class="act"/>
               <inertial pos="0.101455 0.009898 0" mass="0.277" fullinertia="0.00012139 0.00039932 0.00042541 -7.119e-05 0 0"/>
               <geom type="mesh" mesh="right_elbow_link" pos="0 0 0" class="visual"/>
               <geom type="mesh" mesh="right_elbow_link" pos="0 0 0" class="collision"/>
               <geom type="mesh" mesh="rs05_right_wrist_roll" pos="0 0 0" class="visual"/>
               <geom type="mesh" mesh="rs05_right_wrist_roll" pos="0 0 0" class="collision"/>
               <body name="right_wrist_roll_link" pos="0.1354 0.0175 0">
-                <joint name="right_wrist_roll_joint" type="hinge" axis="-1 0 0" range="-0.785398 0.785398" class="act"/>
+                <joint name="right_wrist_roll_joint" type="hinge" axis="-1 0 0" range="-0.785398 0.785398" armature="0.0007" frictionloss="0" damping="0" class="act"/>
                 <inertial pos="0.054238 -0.001289 0.001708" mass="0.08" fullinertia="2.747e-05 0.00013895 0.00012323 4.15e-06 -2.2e-07 -1.12e-06"/>
                 <geom type="mesh" mesh="right_wrist_roll_link" pos="0 0 0" class="visual"/>
                 <geom type="mesh" mesh="right_wrist_roll_link" pos="0 0 0" class="collision"/>
@@ -366,12 +366,12 @@
         </body>
       </body>
       <body name="neck_yaw_link" pos="0.009361 8.6e-05 0.272892">
-        <joint name="neck_yaw_joint" type="hinge" axis="0 0 1" range="-0.523599 0.523599" class="act"/>
+        <joint name="neck_yaw_joint" type="hinge" axis="0 0 1" range="-0.523599 0.523599" armature="0.0007" frictionloss="0" damping="0" class="act"/>
         <inertial pos="-0.005845 -0.0175 0.020199" mass="0.04" fullinertia="1.999e-05 2.065e-05 1.54e-05 -1.01e-06 -5.5e-07 5.83e-06"/>
         <geom type="mesh" mesh="neck_yaw_link" pos="0 0 0" class="visual"/>
         <geom type="mesh" mesh="neck_yaw_link" pos="0 0 0" class="collision"/>
         <body name="neck_pitch_link" pos="0 -8.6e-05 0.03415">
-          <joint name="neck_pitch_joint" type="hinge" axis="0 -1 0" range="-1.27409 1.27409" class="act"/>
+          <joint name="neck_pitch_joint" type="hinge" axis="0 -1 0" range="-0.324631 0.591667" armature="0.0007" frictionloss="0" damping="0" class="act"/>
           <inertial pos="3.4e-05 0.00076 -1e-06" mass="0.192" fullinertia="5.526e-05 5.088e-05 5.512e-05 -9e-08 0 0"/>
           <geom type="mesh" mesh="rs05_neck_pitch" pos="0 0 0" class="visual"/>
           <geom type="mesh" mesh="rs05_neck_pitch" pos="0 0 0" class="collision"/>
@@ -524,17 +524,17 @@
     <position name="right_ankle_lower" joint="right_ankle_lower_joint" ctrlrange="-0.472984 0.593412" forcerange="-17 17" kp="40" kv="2" class="motor"/>
     <position name="right_ankle_upper" joint="right_ankle_upper_joint" ctrlrange="-0.506145 0.656244" forcerange="-17 17" kp="40" kv="2" class="motor"/>
     <position name="left_shoulder_pitch" joint="left_shoulder_pitch_joint" ctrlrange="-1.74533 1.74533" forcerange="-17 17" kp="40" kv="2" class="motor"/>
-    <position name="left_shoulder_roll" joint="left_shoulder_roll_joint" ctrlrange="-0.785398 0.785398" forcerange="-42 42" kp="40" kv="2" class="motor"/>
-    <position name="left_shoulder_yaw" joint="left_shoulder_yaw_joint" ctrlrange="-0.785398 0.785398" forcerange="-14 14" kp="40" kv="2" class="motor"/>
-    <position name="left_elbow" joint="left_elbow_joint" ctrlrange="-0.785398 0.785398" forcerange="-14 14" kp="40" kv="2" class="motor"/>
+    <position name="left_shoulder_roll" joint="left_shoulder_roll_joint" ctrlrange="-0.785398 0.13439" forcerange="-42 42" kp="40" kv="2" class="motor"/>
+    <position name="left_shoulder_yaw" joint="left_shoulder_yaw_joint" ctrlrange="-0.506145 0.785398" forcerange="-14 14" kp="40" kv="2" class="motor"/>
+    <position name="left_elbow" joint="left_elbow_joint" ctrlrange="-0.610865 0.605629" forcerange="-14 14" kp="40" kv="2" class="motor"/>
     <position name="left_wrist_roll" joint="left_wrist_roll_joint" ctrlrange="-0.785398 0.785398" forcerange="-5.5 5.5" kp="10" kv="0.5" class="motor"/>
     <position name="right_shoulder_pitch" joint="right_shoulder_pitch_joint" ctrlrange="-1.74533 1.74533" forcerange="-17 17" kp="40" kv="2" class="motor"/>
-    <position name="right_shoulder_roll" joint="right_shoulder_roll_joint" ctrlrange="-0.785398 0.785398" forcerange="-42 42" kp="40" kv="2" class="motor"/>
-    <position name="right_shoulder_yaw" joint="right_shoulder_yaw_joint" ctrlrange="-0.785398 0.785398" forcerange="-14 14" kp="40" kv="2" class="motor"/>
-    <position name="right_elbow" joint="right_elbow_joint" ctrlrange="-0.785398 0.785398" forcerange="-14 14" kp="40" kv="2" class="motor"/>
+    <position name="right_shoulder_roll" joint="right_shoulder_roll_joint" ctrlrange="-0.13439 0.785398" forcerange="-42 42" kp="40" kv="2" class="motor"/>
+    <position name="right_shoulder_yaw" joint="right_shoulder_yaw_joint" ctrlrange="-0.785398 0.506145" forcerange="-14 14" kp="40" kv="2" class="motor"/>
+    <position name="right_elbow" joint="right_elbow_joint" ctrlrange="-0.605629 0.610865" forcerange="-14 14" kp="40" kv="2" class="motor"/>
     <position name="right_wrist_roll" joint="right_wrist_roll_joint" ctrlrange="-0.785398 0.785398" forcerange="-5.5 5.5" kp="10" kv="0.5" class="motor"/>
     <position name="neck_yaw" joint="neck_yaw_joint" ctrlrange="-0.523599 0.523599" forcerange="-5.5 5.5" kp="20" kv="1" class="motor"/>
-    <position name="neck_pitch" joint="neck_pitch_joint" ctrlrange="-1.27409 1.27409" forcerange="-5.5 5.5" kp="20" kv="1" class="motor"/>
+    <position name="neck_pitch" joint="neck_pitch_joint" ctrlrange="-0.324631 0.591667" forcerange="-5.5 5.5" kp="20" kv="1" class="motor"/>
   </actuator>
 
   <sensor>

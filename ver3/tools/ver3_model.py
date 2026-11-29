@@ -52,14 +52,16 @@ OWN_MESH_BOX_LINKS = LEG_BOX_LINKS
 UNION_BOX_LINKS = ["base_link", "neck_yaw_link", "neck_pitch_link", "head_link"] + ["%s_%s" % (s, n) for s in SIDES for n in (
     "shoulder_pitch_link", "shoulder_roll_link", "shoulder_yaw_link", "elbow_link", "wrist_roll_link")]
 PROVISIONAL_LIMITS_NOTE = (
-    "robonex-common 2.5.0 limits by motor ID: legs = the Ver.2-4 command limits (common 2.4.0, 2026-11-18; the legs "
-    "of ver3 are identical to ver2), arms and neck = AUXILIARY_JOINTS placeholders (shoulder pitch +-100 deg, neck "
-    "pitch +-73 deg hand-checked on Ver.2; the rest +-45 / +-30 deg). The ver3 elbow zero is new (forearm forward, "
-    "elbow 90 deg): its placeholder range is centred on the new zero and was never measured")
+    "robonex-common 2.8.0 limits by motor ID: legs = the Ver.2-4 command limits (common 2.4.0, 2026-11-18; the legs "
+    "of ver3 are identical to ver2); the inward sides of shoulder roll and shoulder yaw, the elbow and neck pitch = the "
+    "CAD self-collision-free ranges without margin (user 2026-11-29; single-joint first contact of the exact STL "
+    "surfaces, others at 0; elbow down limited to 35 deg for the arm swung back; coupled contacts and grazing edges: "
+    "robonex-common CHANGELOG 2.8.0), not measured on the robot; the outward sides of shoulder roll and yaw (+-45), "
+    "shoulder pitch +-100, wrist roll +-45 and neck yaw +-30 deg stay placeholders (parent-child stops not modelled)")
 UPPER_BODY_NOTE = (
     "variant full: arms and neck are actuated position joints (common placeholder gains), the walking policy may hold "
-    "them at upper_body_default_pos; variant legs: arms and neck fixed at 0 rad. Axes follow the retired Ver.2 max "
-    "convention and are not checked on the robot")
+    "them at upper_body_default_pos; variant legs: arms and neck fixed at 0 rad. Axes follow the Fusion package "
+    "(WORK_ORDER 5.3) and are not checked on the robot")
 
 
 def leg_passive(s):

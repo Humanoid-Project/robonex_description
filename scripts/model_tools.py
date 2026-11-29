@@ -89,8 +89,8 @@ PROVISIONAL_LIMITS_NOTE = (
     "The CAD meshes disagree with the measured knee and hip pitch ranges (no self-collision in sim)")
 UPPER_BODY_NOTE = (
     "neck_pitch_joint is fixed at 0 rad in the MuJoCo and Isaac models (head_link attached at 0 deg); "
-    "the URDF keeps the package revolute limits (Ver.2 max). shoulder and elbow entries are "
-    "robonex-common AUXILIARY_JOINTS placeholders, unused by edu")
+    "the URDF keeps the package revolute limits (Ver.2 max). shoulder, elbow and wrist entries are "
+    "robonex-common limits by motor ID (since 2.8.0 partly the Ver.3 CAD ranges), unused by edu")
 LEG_COLLISION_LINKS = ["%s_%s" % (s, n) for s in "lr" for n in (
     "hip_yaw_link", "hip_pitch_link", "hip_roll_link", "knee_link", "ankle_link", "foot")]
 COLLISION_LINKS = ["base_link", "head_link"] + LEG_COLLISION_LINKS
