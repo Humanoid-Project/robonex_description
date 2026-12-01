@@ -16,8 +16,7 @@ ver1_description/
 ├── meshes/                        link and actuator STL meshes
 ├── urdf/
 │   ├── ver1_description.urdf      Ver.1 lower body
-│   ├── ver1_closed_loop_mesh.urdf
-│   └── ver1_closed_loop_box.urdf
+│   └── ver1_closed_loop.urdf      Isaac URDF (mesh collision)
 ├── xacro/
 │   ├── robot.xacro                ver1_description.urdf with package:// mesh paths (generated)
 │   └── materials.xacro
