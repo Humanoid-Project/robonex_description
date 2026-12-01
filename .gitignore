@@ -29,3 +29,6 @@ robots/legacy_paths.yaml
 /scripts/
 /requirements.txt
 robots/*/scripts/*
+
+# Local generator intermediates (fixed-base MJCF used by the constants solve)
+robots/*/mjcf/*_fixed.xml
