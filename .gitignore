@@ -10,8 +10,7 @@ __pycache__/
 robots/ver2_description/*.f3z
 robots/ver2_description/*.docx
 
-# Regenerable Isaac USD (ver1 keeps its committed USD as a record) and local info sheets
-robots/ver2_description/usd/
+# ver3 Isaac USD (its mesh layer is over GitHub's 100 MB file limit) and local info sheets
 robots/ver3_description/usd/
 robots/*/INFO.md
 
