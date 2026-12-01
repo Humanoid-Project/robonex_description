@@ -1560,7 +1560,7 @@
         <child link="left_shoulder_pitch_link"/>
         <origin xyz="0.009861 0.129600 0.175846" rpy="0 0 0"/>
         <axis xyz="0 -1 0"/>
-        <!-- RS02 ID16 : limit -180 ~ +180 deg placeholder (command limits in robonex-common); effort/velocity = common PEAK_TORQUE / NO_LOAD_SPEED -->
+        <!-- RS02 ID16 : limit -180 ~ +180 deg placeholder (command limits in robonex_sdk_py robot.joints); effort/velocity = robonex_sdk_py robstride.specs PEAK_TORQUE / NO_LOAD_SPEED -->
         <limit lower="-3.141593" upper="3.141593" effort="17.0" velocity="42.9"/>
         <dynamics damping="0.0" friction="0.0"/>
     </joint>
@@ -1571,7 +1571,7 @@
         <child link="left_shoulder_roll_link"/>
         <origin xyz="0.040100 0.056100 -0.010000" rpy="0 0 0"/>
         <axis xyz="-1 0 0"/>
-        <!-- RS10P ID17 : limit -180 ~ +180 deg placeholder (command limits in robonex-common); effort/velocity = common PEAK_TORQUE / NO_LOAD_SPEED -->
+        <!-- RS10P ID17 : limit -180 ~ +180 deg placeholder (command limits in robonex_sdk_py robot.joints); effort/velocity = robonex_sdk_py robstride.specs PEAK_TORQUE / NO_LOAD_SPEED -->
         <limit lower="-3.141593" upper="3.141593" effort="42.0" velocity="13.1"/>
         <dynamics damping="0.0" friction="0.0"/>
     </joint>
@@ -1582,7 +1582,7 @@
         <child link="left_shoulder_yaw_link"/>
         <origin xyz="-0.040100 0.000000 -0.114765" rpy="0 0 0"/>
         <axis xyz="0 0 1"/>
-        <!-- RS00 ID18 : limit -180 ~ +180 deg placeholder (command limits in robonex-common); effort/velocity = common PEAK_TORQUE / NO_LOAD_SPEED -->
+        <!-- RS00 ID18 : limit -180 ~ +180 deg placeholder (command limits in robonex_sdk_py robot.joints); effort/velocity = robonex_sdk_py robstride.specs PEAK_TORQUE / NO_LOAD_SPEED -->
         <limit lower="-3.141593" upper="3.141593" effort="14.0" velocity="33.0"/>
         <dynamics damping="0.0" friction="0.0"/>
     </joint>
@@ -1593,7 +1593,7 @@
         <child link="left_elbow_link"/>
         <origin xyz="0.000000 0.021000 -0.037500" rpy="0 0 0"/>
         <axis xyz="0 -1 0"/>
-        <!-- RS00 ID19 : limit -180 ~ +180 deg placeholder (command limits in robonex-common); effort/velocity = common PEAK_TORQUE / NO_LOAD_SPEED -->
+        <!-- RS00 ID19 : limit -180 ~ +180 deg placeholder (command limits in robonex_sdk_py robot.joints); effort/velocity = robonex_sdk_py robstride.specs PEAK_TORQUE / NO_LOAD_SPEED -->
         <limit lower="-3.141593" upper="3.141593" effort="14.0" velocity="33.0"/>
         <dynamics damping="0.0" friction="0.0"/>
     </joint>
@@ -1604,7 +1604,7 @@
         <child link="left_wrist_roll_link"/>
         <origin xyz="0.135400 -0.017500 0.000000" rpy="0 0 0"/>
         <axis xyz="-1 0 0"/>
-        <!-- RS05 ID20 : limit -180 ~ +180 deg placeholder (command limits in robonex-common); effort/velocity = common PEAK_TORQUE / NO_LOAD_SPEED -->
+        <!-- RS05 ID20 : limit -180 ~ +180 deg placeholder (command limits in robonex_sdk_py robot.joints); effort/velocity = robonex_sdk_py robstride.specs PEAK_TORQUE / NO_LOAD_SPEED -->
         <limit lower="-3.141593" upper="3.141593" effort="5.5" velocity="50.3"/>
         <dynamics damping="0.0" friction="0.0"/>
     </joint>
@@ -1615,7 +1615,7 @@
         <child link="right_shoulder_pitch_link"/>
         <origin xyz="0.009861 -0.129600 0.175846" rpy="0 0 0"/>
         <axis xyz="0 1 0"/>
-        <!-- RS02 ID21 : limit -180 ~ +180 deg placeholder (command limits in robonex-common); effort/velocity = common PEAK_TORQUE / NO_LOAD_SPEED -->
+        <!-- RS02 ID21 : limit -180 ~ +180 deg placeholder (command limits in robonex_sdk_py robot.joints); effort/velocity = robonex_sdk_py robstride.specs PEAK_TORQUE / NO_LOAD_SPEED -->
         <limit lower="-3.141593" upper="3.141593" effort="17.0" velocity="42.9"/>
         <dynamics damping="0.0" friction="0.0"/>
     </joint>
@@ -1626,7 +1626,7 @@
         <child link="right_shoulder_roll_link"/>
         <origin xyz="0.040100 -0.056100 -0.010000" rpy="0 0 0"/>
         <axis xyz="-1 0 0"/>
-        <!-- RS10P ID22 : limit -180 ~ +180 deg placeholder (command limits in robonex-common); effort/velocity = common PEAK_TORQUE / NO_LOAD_SPEED -->
+        <!-- RS10P ID22 : limit -180 ~ +180 deg placeholder (command limits in robonex_sdk_py robot.joints); effort/velocity = robonex_sdk_py robstride.specs PEAK_TORQUE / NO_LOAD_SPEED -->
         <limit lower="-3.141593" upper="3.141593" effort="42.0" velocity="13.1"/>
         <dynamics damping="0.0" friction="0.0"/>
     </joint>
@@ -1637,7 +1637,7 @@
         <child link="right_shoulder_yaw_link"/>
         <origin xyz="-0.040100 0.000000 -0.114765" rpy="0 0 0"/>
         <axis xyz="0 0 1"/>
-        <!-- RS00 ID23 : limit -180 ~ +180 deg placeholder (command limits in robonex-common); effort/velocity = common PEAK_TORQUE / NO_LOAD_SPEED -->
+        <!-- RS00 ID23 : limit -180 ~ +180 deg placeholder (command limits in robonex_sdk_py robot.joints); effort/velocity = robonex_sdk_py robstride.specs PEAK_TORQUE / NO_LOAD_SPEED -->
         <limit lower="-3.141593" upper="3.141593" effort="14.0" velocity="33.0"/>
         <dynamics damping="0.0" friction="0.0"/>
     </joint>
@@ -1648,7 +1648,7 @@
         <child link="right_elbow_link"/>
         <origin xyz="0.000000 -0.021000 -0.037500" rpy="0 0 0"/>
         <axis xyz="0 1 0"/>
-        <!-- RS00 ID24 : limit -180 ~ +180 deg placeholder (command limits in robonex-common); effort/velocity = common PEAK_TORQUE / NO_LOAD_SPEED -->
+        <!-- RS00 ID24 : limit -180 ~ +180 deg placeholder (command limits in robonex_sdk_py robot.joints); effort/velocity = robonex_sdk_py robstride.specs PEAK_TORQUE / NO_LOAD_SPEED -->
         <limit lower="-3.141593" upper="3.141593" effort="14.0" velocity="33.0"/>
         <dynamics damping="0.0" friction="0.0"/>
     </joint>
@@ -1659,7 +1659,7 @@
         <child link="right_wrist_roll_link"/>
         <origin xyz="0.135400 0.017500 0.000000" rpy="0 0 0"/>
         <axis xyz="-1 0 0"/>
-        <!-- RS05 ID25 : limit -180 ~ +180 deg placeholder (command limits in robonex-common); effort/velocity = common PEAK_TORQUE / NO_LOAD_SPEED -->
+        <!-- RS05 ID25 : limit -180 ~ +180 deg placeholder (command limits in robonex_sdk_py robot.joints); effort/velocity = robonex_sdk_py robstride.specs PEAK_TORQUE / NO_LOAD_SPEED -->
         <limit lower="-3.141593" upper="3.141593" effort="5.5" velocity="50.3"/>
         <dynamics damping="0.0" friction="0.0"/>
     </joint>
@@ -1670,7 +1670,7 @@
         <child link="neck_yaw_link"/>
         <origin xyz="0.009361 0.000086 0.272892" rpy="0 0 0"/>
         <axis xyz="0 0 1"/>
-        <!-- RS05 ID26 : limit -180 ~ +180 deg placeholder (command limits in robonex-common); effort/velocity = common PEAK_TORQUE / NO_LOAD_SPEED -->
+        <!-- RS05 ID26 : limit -180 ~ +180 deg placeholder (command limits in robonex_sdk_py robot.joints); effort/velocity = robonex_sdk_py robstride.specs PEAK_TORQUE / NO_LOAD_SPEED -->
         <limit lower="-3.141593" upper="3.141593" effort="5.5" velocity="50.3"/>
         <dynamics damping="0.0" friction="0.0"/>
     </joint>
@@ -1681,7 +1681,7 @@
         <child link="neck_pitch_link"/>
         <origin xyz="0.000000 -0.000086 0.034150" rpy="0 0 0"/>
         <axis xyz="0 -1 0"/>
-        <!-- RS05 ID27 : limit -180 ~ +180 deg placeholder (command limits in robonex-common); effort/velocity = common PEAK_TORQUE / NO_LOAD_SPEED -->
+        <!-- RS05 ID27 : limit -180 ~ +180 deg placeholder (command limits in robonex_sdk_py robot.joints); effort/velocity = robonex_sdk_py robstride.specs PEAK_TORQUE / NO_LOAD_SPEED -->
         <limit lower="-3.141593" upper="3.141593" effort="5.5" velocity="50.3"/>
         <dynamics damping="0.0" friction="0.0"/>
     </joint>
