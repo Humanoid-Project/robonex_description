@@ -10,9 +10,7 @@ __pycache__/
 robots/ver2_description/*.f3z
 robots/ver2_description/*.docx
 
-# Local info sheets
 
-robots/*/INFO.md
 
 # Local only: Ver.1 constants
 robots/ver1_description/config/ver1_constants.json
