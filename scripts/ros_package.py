@@ -144,7 +144,7 @@ def joint_names(root, version):
     loops = yaml.safe_load(open(os.path.join(root, "config", "loop_closures.yaml"), encoding="utf-8"))
     out = {"robot": version, "actuated_joints": list(loops.get("actuated_joints", []))}
     constants = os.path.join(root, "config", "%s_constants.json" % version)
-    if os.path.exists(constants):
+    if version != "ver1" and os.path.exists(constants):
         c = json.load(open(constants, encoding="utf-8"))
         for key in ("policy_joint_order", "leg_joints", "upper_body_joints", "motor_id_by_joint"):
             if key in c:

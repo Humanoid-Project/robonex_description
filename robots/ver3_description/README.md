@@ -160,6 +160,16 @@ cd ~/humanoid_project/robonex-description
 
 <br>
 
+### `scripts/build_closed_loop_<collision>.py`
+
+```bash
+# Example
+.venv/bin/python -I robots/ver3_description/scripts/build_closed_loop_mesh.py --variant full
+.venv/bin/python -I robots/ver3_description/scripts/build_closed_loop_box.py --variant full
+```
+
+<br>
+
 ### `scripts/ros_package.py`
 
 | Command | Option | Default | Description |

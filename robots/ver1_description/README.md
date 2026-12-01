@@ -111,6 +111,16 @@ cd ~/humanoid_project/robonex-description
 
 <br>
 
+### `scripts/build_closed_loop_<collision>.py`
+
+```bash
+# Example
+.venv/bin/python -I robots/ver1_description/scripts/build_closed_loop_mesh.py
+.venv/bin/python -I robots/ver1_description/scripts/build_closed_loop_box.py
+```
+
+<br>
+
 ### `scripts/ros_package.py`
 
 Repo-root [`scripts/`](../../#scripts).
@@ -134,6 +144,37 @@ python3 -m mujoco.viewer --mjcf=robots/ver1_description/mjcf/scene_fixed.xml
 <br>
 
 ## Isaac
+
+### `convert_urdf.py`
+
+`conda activate isaacsim` assumes the env exists — see [`robonex-common/setup/SETUP.md`](https://github.com/Humanoid-Project/robonex-common/blob/main/setup/SETUP.md).
+
+```bash
+# Example
+cd ~/humanoid_project/robonex-description
+conda activate isaacsim
+
+~/IsaacLab/isaaclab.sh -p ~/IsaacLab/scripts/tools/convert_urdf.py \
+  $PWD/robots/ver1_description/urdf/ver1_closed_loop_mesh.urdf \
+  $PWD/robots/ver1_description/usd/robonex_closed_loop_mesh/robonex_closed_loop_mesh.usd \
+  --joint-stiffness 40.0 --joint-damping 2.0 --headless
+```
+
+<br>
+
+### `scripts/apply_physical_loops.py`
+
+| Command | Option | Default | Description |
+| --- | --- | --- | --- |
+| - | `usd_path` | `Required` | USD to close the loops in |
+
+```bash
+# Example
+~/IsaacLab/isaaclab.sh -p robots/ver1_description/scripts/apply_physical_loops.py \
+  robots/ver1_description/usd/robonex_closed_loop_mesh/robonex_closed_loop_mesh.usd --headless
+```
+
+<br>
 
 ### `scripts/load_robonex.py`
 

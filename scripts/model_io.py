@@ -18,7 +18,7 @@ VERSIONS = {
 _ARG_VERSION = sys.argv[sys.argv.index("--version") + 1] if "--version" in sys.argv else None
 _ENV_VERSION = os.environ.get("ROBONEX_VERSION")
 if _ARG_VERSION and _ENV_VERSION and _ARG_VERSION != _ENV_VERSION:
-    raise SystemExit("--version %s conflicts with ROBONEX_VERSION=%s (a builder under <version>/ sets it from its path)"
+    raise SystemExit("--version %s conflicts with ROBONEX_VERSION=%s (a script under robots/<version>_description/ sets it from its path)"
                      % (_ARG_VERSION, _ENV_VERSION))
 VERSION = _ARG_VERSION or _ENV_VERSION
 if VERSION not in VERSIONS:

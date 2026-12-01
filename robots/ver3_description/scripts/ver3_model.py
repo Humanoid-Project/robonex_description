@@ -159,7 +159,7 @@ def seed_limits():
 
 def constants():
     if not os.path.exists(SCENE_FIXED):
-        raise SystemExit("constants needs %s: run ver3/mujoco/build_mjcf.py --variant full --fixed-base first"
+        raise SystemExit("constants needs %s: run robots/ver3_description/scripts/build_mjcf.py --variant full --fixed-base first"
                          % SCENE_FIXED)
     lp = mt.Loops(path=SCENE_FIXED)
     corners = sole_corners()

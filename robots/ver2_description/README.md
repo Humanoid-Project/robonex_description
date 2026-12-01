@@ -139,6 +139,16 @@ cd ~/humanoid_project/robonex-description
 
 <br>
 
+### `scripts/build_closed_loop_<collision>.py`
+
+```bash
+# Example
+.venv/bin/python -I robots/ver2_description/scripts/build_closed_loop_mesh.py --variant edu
+.venv/bin/python -I robots/ver2_description/scripts/build_closed_loop_box.py --variant edu
+```
+
+<br>
+
 ### `scripts/ros_package.py`
 
 Repo-root [`scripts/`](../../#scripts).

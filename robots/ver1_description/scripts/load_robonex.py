@@ -52,7 +52,7 @@ def main():
     usd_path = usd_for(args.collision)
     if not os.path.isfile(usd_path):
         raise FileNotFoundError(
-            "%s not found. Build it first - see isaac/README.md for the "
+            "%s not found. Build it first - see robots/ver1_description/README.md for the "
             "convert_urdf.py command."
             % usd_path)
 

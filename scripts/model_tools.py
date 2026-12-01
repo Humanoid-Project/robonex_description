@@ -949,7 +949,7 @@ def main():
     elif args.command == "limits":
         limits(args.variant)
     elif args.command == "check":
-        return check(os.path.abspath(args.urdf or os.path.join(URDF_DIR, "robonex_edu.urdf")))
+        return check(os.path.abspath(args.urdf or os.path.join(URDF_DIR, "%s_description.urdf" % VERSION)))
     return 0
 
 

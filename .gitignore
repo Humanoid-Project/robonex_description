@@ -19,6 +19,6 @@ robots/*/INFO.md
 robots/ver1_description/config/ver1_constants.json
 
 # colcon outputs if the repo itself is used as a workspace
-build/
-install/
-log/
+/build/
+/install/
+/log/

@@ -269,7 +269,7 @@ def main():
     os.makedirs(OUT_DIR, exist_ok=True)
     if not fixed_base and (HOME_HEIGHT is None or not HOME_PASSIVE_JOINT_POS):
         raise SystemExit("free-base build needs home constants: build --fixed-base, then run "
-                         "ver3/tools/ver3_model.py constants" )
+                         "robots/ver3_description/scripts/ver3_model.py constants" )
     collision_box = False
     height = FIXED_BASE_HEIGHT if fixed_base else SPAWN_HEIGHT
     if fixed_base:
