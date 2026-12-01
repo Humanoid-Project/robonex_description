@@ -29,5 +29,3 @@ robots/legacy_paths.yaml
 /scripts/
 /requirements.txt
 robots/*/scripts/*
-!robots/ver2_description/scripts/apply_physical_loops.py
-!robots/ver3_description/scripts/apply_physical_loops.py
