@@ -21,7 +21,7 @@ ver1_description/
 │   ├── robot.xacro                ver1_description.urdf with package:// mesh paths (generated)
 │   └── materials.xacro
 ├── mjcf/
-│   └── ver1.xml, scene.xml, ver1_fixed.xml, scene_fixed.xml
+│   └── ver1.xml, scene.xml
 └── usd/
     └── ver1_closed_loop/          Isaac USD of ver1_closed_loop.urdf, loops closed
 ```
@@ -66,5 +66,4 @@ ros2 launch ver1_description display.launch.py
 # Example
 cd ~/humanoid_project/robonex-description
 python3 -m mujoco.viewer --mjcf=robots/ver1_description/mjcf/scene.xml
-python3 -m mujoco.viewer --mjcf=robots/ver1_description/mjcf/scene_fixed.xml
 ```
