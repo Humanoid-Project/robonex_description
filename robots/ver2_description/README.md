@@ -178,7 +178,7 @@ python3 -m mujoco.viewer --mjcf=robots/ver2_description/mjcf/scene_edu_fixed.xml
 
 ### `convert_urdf.py`
 
-`conda activate isaacsim` assumes the env exists — see [`robonex-common/setup/SETUP.md`](https://github.com/Humanoid-Project/robonex-common/blob/main/setup/SETUP.md).
+`conda activate isaacsim` assumes an Isaac Lab conda env named `isaacsim`.
 
 ```bash
 # Example

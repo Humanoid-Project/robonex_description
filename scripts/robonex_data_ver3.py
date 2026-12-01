@@ -1,19 +1,19 @@
 import json
 import os
 
-from robonex_common.joints import MOTOR_BY_ID
+from robonex_sdk_py.robot.joints import MOTOR_BY_ID
 
 import yaml
 
 from model_io import CONSTANTS_PATH, MOTOR_PHYSICS_PATH, VARIANT
 
-SIDES = (("left", "l"), ("right", "r"))
+SIDES = ("left", "right")
 LEG_ROLES = ("hip_yaw", "hip_pitch", "hip_roll", "knee_pitch", "ankle_upper", "ankle_lower")
 ARM_ROLES = ("shoulder_pitch", "shoulder_roll", "shoulder_yaw", "elbow", "wrist_roll")
-COMMON_ROLE = {"wrist_roll": "wrist_yaw"}
+SDK_ROLE = {"wrist_roll": "wrist_yaw"}
 
 MOTOR_IDS = {}
-for _side, _ in SIDES:
+for _side in SIDES:
     _base = 0 if _side == "left" else 6
     for _i, _role in enumerate(LEG_ROLES):
         MOTOR_IDS["%s_%s_joint" % (_side, _role)] = _base + 1 + _i
@@ -24,20 +24,19 @@ MOTOR_IDS["neck_yaw_joint"] = 26
 MOTOR_IDS["neck_pitch_joint"] = 27
 
 
-def common_name(name):
-    for side, short in SIDES:
-        prefix = side + "_"
-        if name.startswith(prefix):
-            role = name[len(prefix):-len("_joint")]
-            return "%s_%s_joint" % (short, COMMON_ROLE.get(role, role))
-    return name
+def sdk_hardware_name(name):
+    base = name[:-len("_joint")]
+    for role, sdk_role in SDK_ROLE.items():
+        if base.endswith("_" + role):
+            return base[:-len(role)] + sdk_role
+    return base
 
 
 for _name, _motor_id in MOTOR_IDS.items():
     _spec = MOTOR_BY_ID[_motor_id]
-    if _spec.model_name != common_name(_name):
-        raise SystemExit("ver3 joint %s -> motor ID %d, but robonex-common names ID %d %s"
-                         % (_name, _motor_id, _motor_id, _spec.model_name))
+    if _spec.hardware_name != sdk_hardware_name(_name):
+        raise SystemExit("ver3 joint %s -> motor ID %d, but robonex_sdk_py names ID %d %s"
+                         % (_name, _motor_id, _motor_id, _spec.hardware_name))
 
 LEG_JOINTS = tuple(name for name, motor_id in sorted(MOTOR_IDS.items(), key=lambda kv: kv[1]) if motor_id <= 12)
 UPPER_BODY_JOINTS = tuple(name for name, motor_id in sorted(MOTOR_IDS.items(), key=lambda kv: kv[1]) if motor_id > 12)
@@ -58,7 +57,7 @@ def motor_physics_for(name):
     return MOTOR_PHYSICS.get(motor_spec(name).motor_model)
 
 
-def common_limits():
+def sdk_limits():
     return {name: [motor_spec(name).lower, motor_spec(name).upper] for name in MOTOR_IDS}
 
 

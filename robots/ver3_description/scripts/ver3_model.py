@@ -37,9 +37,21 @@ import numpy as np
 
 import model_tools as mt
 from model_io import CONSTANTS_PATH, LOOPS_PATH, MESH_DIR, URDF_PATH
-from robonex_data_ver3 import LEG_JOINTS, MOTOR_IDS, UPPER_BODY_JOINTS, common_limits, common_name
+from robonex_data_ver3 import LEG_JOINTS, MOTOR_IDS, UPPER_BODY_JOINTS, sdk_limits, sdk_hardware_name
 
-from robonex_common.joints import DEFAULT_JOINT_POS as COMMON_DEFAULT_POS, POLICY_JOINT_ORDER
+DEFAULT_LEG_POS = {
+    "left_hip_yaw_joint": 0.0, "left_hip_pitch_joint": 0.13, "left_hip_roll_joint": 0.0,
+    "left_knee_pitch_joint": -0.23648024059811287, "left_ankle_upper_joint": 0.23962121825843782,
+    "left_ankle_lower_joint": -0.22908552614940247,
+    "right_hip_yaw_joint": 0.0, "right_hip_pitch_joint": -0.13, "right_hip_roll_joint": 0.0,
+    "right_knee_pitch_joint": 0.23648024059811287, "right_ankle_upper_joint": -0.23962121825843782,
+    "right_ankle_lower_joint": 0.22908552614940247,
+}
+ISAAC_LEG_ORDER = (
+    "left_hip_yaw_joint", "right_hip_yaw_joint", "left_hip_pitch_joint", "right_hip_pitch_joint",
+    "left_hip_roll_joint", "right_hip_roll_joint", "left_knee_pitch_joint", "right_knee_pitch_joint",
+    "left_ankle_lower_joint", "left_ankle_upper_joint", "right_ankle_lower_joint", "right_ankle_upper_joint",
+)
 
 SCENE_FIXED = os.path.join(ROOT, "mjcf", "scene_full_fixed.xml")
 HIP_PITCH = 0.13
@@ -53,7 +65,7 @@ OWN_MESH_BOX_LINKS = LEG_BOX_LINKS
 UNION_BOX_LINKS = ["base_link", "neck_yaw_link", "neck_pitch_link", "head_link"] + ["%s_%s" % (s, n) for s in SIDES for n in (
     "shoulder_pitch_link", "shoulder_roll_link", "shoulder_yaw_link", "elbow_link", "wrist_roll_link")]
 PROVISIONAL_LIMITS_NOTE = (
-    "robonex-common 2.8.0 limits by motor ID: legs = the Ver.2-4 command limits (common 2.4.0, 2026-11-18; the legs "
+    "robonex_sdk_py 3.1.0 command limits by motor ID (values as robonex-common 2.8.0): legs = the Ver.2-4 command limits (common 2.4.0, 2026-11-18; the legs "
     "of ver3 are identical to ver2); the inward sides of shoulder roll and shoulder yaw, the elbow and neck pitch = the "
     "CAD self-collision-free ranges without margin (user 2026-11-29; single-joint first contact of the exact STL "
     "surfaces, others at 0; elbow down limited to 35 deg for the arm swung back; coupled contacts and grazing edges: "
@@ -152,7 +164,7 @@ def total_mass():
 
 def seed_limits():
     const = json.load(open(CONSTANTS_PATH)) if os.path.exists(CONSTANTS_PATH) else {}
-    const["provisional_limits"] = common_limits()
+    const["provisional_limits"] = sdk_limits()
     with open(CONSTANTS_PATH, "w") as f:
         json.dump(const, f, indent=2)
     print("wrote provisional_limits (%d joints) to %s" % (len(const["provisional_limits"]), CONSTANTS_PATH))
@@ -179,10 +191,10 @@ def constants():
             "%s_ankle_%s_coupler_joint_%s" % (s, ul, ax) for ul in ("upper", "lower") for ax in "xyz"]
     res, it = lp.solve(fixed, free, tol=1e-13)
     solved = {n: lp.q(n) for n in LEG_JOINTS}
-    contract = {n: float(COMMON_DEFAULT_POS[common_name(n)]) for n in LEG_JOINTS}
+    contract = {n: float(DEFAULT_LEG_POS[n]) for n in LEG_JOINTS}
     pose_shift = max(abs(solved[n] - contract[n]) for n in LEG_JOINTS)
     if pose_shift > 1e-4:
-        raise SystemExit("solved default pose differs from robonex-common DEFAULT_JOINT_POS by %.3e rad" % pose_shift)
+        raise SystemExit("solved default pose differs from DEFAULT_LEG_POS by %.3e rad" % pose_shift)
     default_act = contract
     passive_names = [n for s in SIDES for n in leg_passive(s)]
     res2, it2 = lp.solve({**default_act, **{n: 0.0 for n in UPPER_BODY_JOINTS}}, passive_names, tol=1e-13)
@@ -208,13 +220,13 @@ def constants():
         "default_pose_contract_shift_rad": float(pose_shift),
         "sole_tilt_deg_default": sole_level,
         "variant_mass_kg": {"full": total_mass(), "legs": total_mass()},
-        "provisional_limits": common_limits(),
+        "provisional_limits": sdk_limits(),
         "provisional_limits_note": PROVISIONAL_LIMITS_NOTE,
         "upper_body_limits_note": UPPER_BODY_NOTE,
         "upper_body_default_pos": {n: 0.0 for n in UPPER_BODY_JOINTS},
         "motor_id_by_joint": dict(sorted(MOTOR_IDS.items(), key=lambda kv: kv[1])),
-        "robonex_common_name_by_joint": {n: common_name(n) for n in sorted(MOTOR_IDS, key=MOTOR_IDS.get)},
-        "policy_joint_order": [next(n for n in LEG_JOINTS if common_name(n) == c) for c in POLICY_JOINT_ORDER],
+        "sdk_hardware_name_by_joint": {n: sdk_hardware_name(n) for n in sorted(MOTOR_IDS, key=MOTOR_IDS.get)},
+        "policy_joint_order": list(ISAAC_LEG_ORDER),
         "leg_joints": list(LEG_JOINTS),
         "upper_body_joints": list(UPPER_BODY_JOINTS),
     }

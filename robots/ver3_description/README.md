@@ -96,7 +96,7 @@ ros2 launch ver3_description display.launch.py gui:=false
 | - | `--tol` | `1e-06` | Residual tolerance in m (exit 1 above it) |
 | `check` | - | - | Counts, total mass, SPD inertias, L/R mirror, motor joints present |
 
-Joint values from robonex-common are looked up by motor ID (`scripts/robonex_data_ver3.py`): legs 1–12, arms 16–25,
+Motor models and command limits come from robonex_sdk_py by motor ID (`scripts/robonex_data_ver3.py`): legs 1–12, arms 16–25,
 neck yaw 26, neck pitch 27.
 
 ```bash
@@ -207,7 +207,7 @@ python3 -m mujoco.viewer --mjcf=robots/ver3_description/mjcf/scene_full_fixed.xm
 
 ### `convert_urdf.py`
 
-`conda activate isaacsim` assumes the env exists — see [`robonex-common/setup/SETUP.md`](https://github.com/Humanoid-Project/robonex-common/blob/main/setup/SETUP.md).
+`conda activate isaacsim` assumes an Isaac Lab conda env named `isaacsim`.
 
 ```bash
 # Example
