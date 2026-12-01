@@ -6,22 +6,19 @@
 .venv*/
 __pycache__/
 
-# Ver.2: user-provided source files, regenerable Isaac USD and info sheet
-ver2/*.f3z
-ver2/*.docx
-ver2/isaac/*/*/*.usd
-ver2/isaac/*/*/configuration/
-ver2/isaac/*/*/config.yaml
-ver2/isaac/*/*/.asset_hash
-ver2/INFO.md
+# Ver.2: user-provided source files
+robots/ver2_description/*.f3z
+robots/ver2_description/*.docx
 
-# Local only: Ver.1 info sheet and constants
-ver1/INFO.md
-ver1/ver1_constants.json
+# Regenerable Isaac USD (ver1 keeps its committed USD as a record) and local info sheets
+robots/ver2_description/usd/
+robots/ver3_description/usd/
+robots/*/INFO.md
 
-# Ver.3: regenerable Isaac USD and local info sheet
-ver3/isaac/*/*/*.usd
-ver3/isaac/*/*/configuration/
-ver3/isaac/*/*/config.yaml
-ver3/isaac/*/*/.asset_hash
-ver3/INFO.md
+# Local only: Ver.1 constants
+robots/ver1_description/config/ver1_constants.json
+
+# colcon outputs if the repo itself is used as a workspace
+build/
+install/
+log/

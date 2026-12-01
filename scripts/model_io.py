@@ -13,7 +13,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 VERSIONS = {
     "ver2": dict(variants=("edu",), constants="ver2_constants.json"),
-    "ver3": dict(variants=("full", "legs"), constants="ver3_constants.json", urdf="robonex_ver3.urdf"),
+    "ver3": dict(variants=("full", "legs"), constants="ver3_constants.json"),
 }
 _ARG_VERSION = sys.argv[sys.argv.index("--version") + 1] if "--version" in sys.argv else None
 _ENV_VERSION = os.environ.get("ROBONEX_VERSION")
@@ -24,16 +24,16 @@ VERSION = _ARG_VERSION or _ENV_VERSION
 if VERSION not in VERSIONS:
     raise SystemExit("model version must be one of %s (--version or ROBONEX_VERSION), got %r"
                      % (tuple(VERSIONS), VERSION))
-ROOT = os.path.join(REPO, VERSION)
+ROOT = os.path.join(REPO, "robots", "%s_description" % VERSION)
 VARIANTS = VERSIONS[VERSION]["variants"]
 VARIANT = (sys.argv[sys.argv.index("--variant") + 1] if "--variant" in sys.argv
            else os.environ.get("ROBONEX_VARIANT", VARIANTS[0]))
 if VARIANT not in VARIANTS:
     raise SystemExit("variant must be one of %s, got %r" % (VARIANTS, VARIANT))
-URDF_PATH = os.path.join(ROOT, "urdf", VERSIONS[VERSION].get("urdf", "robonex_%s.urdf" % VARIANT))
-LOOPS_PATH = os.path.join(ROOT, "loop_closures.yaml")
+URDF_PATH = os.path.join(ROOT, "urdf", "%s_description.urdf" % VERSION)
+LOOPS_PATH = os.path.join(ROOT, "config", "loop_closures.yaml")
 MESH_DIR = os.path.join(ROOT, "meshes")
-CONSTANTS_PATH = os.path.join(ROOT, VERSIONS[VERSION]["constants"])
+CONSTANTS_PATH = os.path.join(ROOT, "config", VERSIONS[VERSION]["constants"])
 
 
 

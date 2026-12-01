@@ -51,7 +51,7 @@ def select_version():
     MESH_DIR = model_io.MESH_DIR
     LOOPS_OUT = model_io.LOOPS_PATH
     CONSTANTS_OUT = model_io.CONSTANTS_PATH
-    SCENE_FIXED = os.path.join(ROOT, "mujoco", "robot", "edu", "scene_fixed.xml")
+    SCENE_FIXED = os.path.join(ROOT, "mjcf", "scene_edu_fixed.xml")
     VERSION = model_io.VERSION
     return VERSION
 
@@ -472,7 +472,7 @@ def build(package):
         o += ["    </joint>", ""]
     o.append("</robot>")
     os.makedirs(URDF_DIR, exist_ok=True)
-    path = os.path.join(URDF_DIR, "robonex_%s.urdf" % VARIANT)
+    path = os.path.join(URDF_DIR, "%s_description.urdf" % VERSION)
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(o) + "\n")
 
@@ -489,7 +489,7 @@ def build(package):
 
 class Loops:
     def __init__(self, variant="edu", path=None):
-        self.model = mujoco.MjModel.from_xml_path(path or os.path.join(ROOT, "mujoco", "robot", variant, "scene_fixed.xml"))
+        self.model = mujoco.MjModel.from_xml_path(path or os.path.join(ROOT, "mjcf", "scene_%s_fixed.xml" % variant))
         self.model.opt.jacobian = mujoco.mjtJacobian.mjJAC_DENSE
         self.data = mujoco.MjData(self.model)
         m = self.model
@@ -554,7 +554,7 @@ def provisional_limits():
 def variant_masses():
     out = {}
     for v in ("edu",):
-        root = ET.parse(os.path.join(ROOT, "urdf", "robonex_%s.urdf" % v)).getroot()
+        root = ET.parse(os.path.join(ROOT, "urdf", "%s_description.urdf" % VERSION)).getroot()
         out[v] = round(sum(float(m.get("value")) for m in root.iter("mass")), 6)
     return out
 
@@ -930,12 +930,12 @@ def main():
     p.add_argument("--seed-limits-only", action="store_true", help="write only provisional_limits (first build)")
     p = sub.add_parser("loops", help="loop-closure residuals of a MuJoCo scene")
     p.add_argument("--pose", default="zero", choices=("zero", "home"))
-    p.add_argument("--scene", default=None, help="default <version>/mujoco/robot/edu/scene_fixed.xml")
+    p.add_argument("--scene", default=None, help="default robots/<version>_description/mjcf/scene_edu_fixed.xml")
     p.add_argument("--tol", type=float, default=1e-6, help="residual tolerance in m (exit 1 above it)")
     p = sub.add_parser("limits", help="interactive joint viewer with the loops solved")
     p.add_argument("--variant", default="edu", help="a variant of the selected version")
     p = sub.add_parser("check", help="structural checks of a URDF")
-    p.add_argument("--urdf", default=None, help="default <version>/urdf/robonex_edu.urdf")
+    p.add_argument("--urdf", default=None, help="default robots/<version>_description/urdf/<version>_description.urdf")
     args = parser.parse_args()
     version = select_version()
     if args.command in ("build", "constants") and version not in GENERATOR_VERSIONS:
