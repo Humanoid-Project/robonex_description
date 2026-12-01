@@ -2,10 +2,10 @@
 """Load a RoboNex Isaac USD variant into a scene, GUI by default.
 
     conda activate isaacsim
-    ~/IsaacLab/isaaclab.sh -p isaac/load_robonex.py
-    ~/IsaacLab/isaaclab.sh -p isaac/load_robonex.py --headless
+    ~/IsaacLab/isaaclab.sh -p robots/ver1_description/scripts/load_robonex.py
+    ~/IsaacLab/isaaclab.sh -p robots/ver1_description/scripts/load_robonex.py --headless
 
-Uses the generated USD under isaac/closed_loop_mesh/ or isaac/closed_loop_box/
+Uses the generated USD under usd/robonex_closed_loop_mesh/ or usd/robonex_closed_loop_box/
 and does not run conversion.
 Build it first with the command in README.md.
 """
@@ -19,7 +19,7 @@ parser.add_argument("--collision", choices=("mesh", "box"), default="mesh",
                     help="collision geometry variant to load")
 parser.add_argument("--spawn-height", type=float, default=None,
                     help="spawn height in meters (default 1.085, "
-                    "matching mujoco/build_mjcf.py's SPAWN_HEIGHT). "
+                    "matching scripts/build_mjcf.py's SPAWN_HEIGHT). "
                     "Named --spawn-height, not --height: AppLauncher reserves 'height' "
                     "for the viewport window size.")
 AppLauncher.add_app_launcher_args(parser)

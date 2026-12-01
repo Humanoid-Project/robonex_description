@@ -1,23 +1,24 @@
 #!/usr/bin/env python3
 """RoboNex Ver.3 model tools.
 
-Usage (from robonex-description/): .venv/bin/python -I ver3/tools/ver3_model.py <command>
+Usage (from robonex-description/): .venv/bin/python -I robots/ver3_description/scripts/ver3_model.py <command>
 
-  install --package DIR   copy the Windows package (ver3.urdf, loop_closures.yaml, meshes/) into ver3/
+  install --package DIR   copy the Windows package (ver3.urdf, loop_closures.yaml, meshes/) into robots/ver3_description/
   constants --seed-limits-only
                           write only provisional_limits (before the first fixed-base MJCF)
-  constants               solve the home pose on mujoco/robot/full/scene_fixed.xml; writes ver3_constants.json
+  constants               solve the home pose on mjcf/scene_full_fixed.xml; writes config/ver3_constants.json
   loops [--pose zero|home] [--scene PATH]
   check                   link/joint counts, total mass, SPD inertias, L/R mirror residuals
 
 Regeneration order:
-  1. ver3/tools/ver3_model.py install --package DIR
-  2. ver3/tools/ver3_model.py constants --seed-limits-only
-  3. ver3/mujoco/build_mjcf.py --variant full --fixed-base
-  4. ver3/tools/ver3_model.py constants
-  5. ver3/mujoco/build_mjcf.py --variant {full,legs} [--fixed-base]
-  6. ver3/isaac/build_isaac_urdf.py --variant {full,legs} --collision {mesh,box}
-  7. ver3/tools/ver3_model.py loops --pose home; check
+  1. scripts/ver3_model.py install --package DIR
+  2. scripts/ver3_model.py constants --seed-limits-only
+  3. scripts/build_mjcf.py --variant full --fixed-base
+  4. scripts/ver3_model.py constants
+  5. scripts/build_mjcf.py --variant {full,legs} [--fixed-base]
+  6. scripts/build_isaac_urdf.py --variant {full,legs} --collision {mesh,box}
+  7. scripts/ver3_model.py loops --pose home; check
+  (scripts/ = robots/ver3_description/scripts/)
 """
 import argparse
 import json

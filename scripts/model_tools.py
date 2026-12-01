@@ -4,8 +4,8 @@ Usage: python -I scripts/model_tools.py --version ver2 <command> [options]
 
   build --package DIR     re-pose the Fusion export DIR (ver2-4_Edu.urdf, ver2-3_Edu.urdf or urdf/robonex.urdf,
                           loop_closures.yaml, meshes/*.stl) to level soles, apply MEASURED_LIMITS; writes meshes/,
-                          loop_closures.yaml, urdf/robonex_edu.urdf
-  constants               solve the home pose on mujoco/robot/edu/scene_fixed.xml; writes <version>_constants.json
+                          config/loop_closures.yaml, urdf/<version>_description.urdf
+  constants               solve the home pose on mjcf/scene_edu_fixed.xml; writes config/<version>_constants.json
   constants --seed-limits-only
                           write only provisional_limits (bootstrap before the first fixed-base MJCF)
   loops [--pose zero|home] [--scene PATH]
@@ -15,12 +15,12 @@ Usage: python -I scripts/model_tools.py --version ver2 <command> [options]
 
 Regeneration order (from robonex-description/; neck_pitch_joint is fixed at 0 in the MJCF and Isaac URDF):
   1. .venv/bin/python -I scripts/model_tools.py --version ver2 build --package DIR
-  2. .venv/bin/python -I ver2/mujoco/build_mjcf.py --variant edu --fixed-base
+  2. .venv/bin/python -I robots/ver2_description/scripts/build_mjcf.py --variant edu --fixed-base
      (first build without ver2_constants.json: run `model_tools.py --version ver2 constants --seed-limits-only`
      before it)
   3. .venv/bin/python -I scripts/model_tools.py --version ver2 constants
-  4. .venv/bin/python -I ver2/mujoco/build_mjcf.py --variant edu
-  5. .venv/bin/python -I ver2/isaac/build_isaac_urdf.py --variant edu --collision mesh   (and --collision box)
+  4. .venv/bin/python -I robots/ver2_description/scripts/build_mjcf.py --variant edu
+  5. .venv/bin/python -I robots/ver2_description/scripts/build_isaac_urdf.py --variant edu --collision mesh   (and --collision box)
   6. .venv/bin/python -I scripts/model_tools.py --version ver2 loops --pose home   (and check, limits)
 """
 import argparse
