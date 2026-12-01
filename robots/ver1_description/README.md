@@ -23,8 +23,7 @@ ver1_description/
 ├── mjcf/
 │   └── ver1.xml, scene.xml, ver1_fixed.xml, scene_fixed.xml
 └── usd/
-    ├── robonex_closed_loop_mesh/  committed Isaac USD (record)
-    └── robonex_closed_loop_box/
+    └── ver1_closed_loop/          Isaac USD of ver1_closed_loop.urdf, loops closed
 ```
 
 <br>
