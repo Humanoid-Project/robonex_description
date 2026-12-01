@@ -163,7 +163,7 @@ def main():
     p = argparse.ArgumentParser(description="Write the ROS 2 package files of robots/<version>_description from its URDF.")
     p.add_argument("--version", choices=VERSIONS, required=True)
     p.add_argument("--maintainer", default="RoboNex")
-    p.add_argument("--email", default="maintainer@robonex.invalid")
+    p.add_argument("--email", default="hyundiego@hanyang.ac.kr")
     a = p.parse_args()
     pkg = "%s_description" % a.version
     root = os.path.join(REPO, "robots", pkg)

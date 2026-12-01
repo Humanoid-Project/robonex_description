@@ -4,7 +4,7 @@
   <name>ver2_description</name>
   <version>1.0.0</version>
   <description>RoboNex Ver.2 robot description: URDF, xacro, meshes, MuJoCo MJCF and Isaac closed-loop URDFs</description>
-  <maintainer email="maintainer@robonex.invalid">RoboNex</maintainer>
+  <maintainer email="hyundiego@hanyang.ac.kr">RoboNex</maintainer>
   <license>CC-BY-NC-SA-4.0</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>

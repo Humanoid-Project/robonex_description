@@ -83,7 +83,7 @@ cd ~/humanoid_project/robonex-description
 | --- | --- | --- | --- |
 | - | `--version` | `Required` | Package to write (`ver1`, `ver2`, `ver3`) |
 | - | `--maintainer` | `RoboNex` | `package.xml` maintainer name |
-| - | `--email` | `maintainer@robonex.invalid` | `package.xml` maintainer email |
+| - | `--email` | `hyundiego@hanyang.ac.kr` | `package.xml` maintainer email |
 
 ```bash
 # Example
