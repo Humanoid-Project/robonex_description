@@ -49,19 +49,19 @@ bundle_sha256:
     new: 0d5dac887a7a42a4c893a66225097611eacbf2aba0518ecb3d06f92f5a6d7795
   ver2/mujoco/robot/edu/scene.xml:
     old: ccb8d2fbd9695c10ea6caf7641411b3b454dc953b1bd909b17a658ddd9b700ce
-    new: fa7ef43a589c8033a870c1d26089d3cadaccaae8e07e2bc35ac5a19e6572e9f7
+    new: 2887fd2446cbdee2dc1fc84c4a328e1a3875408db3ec6ba83cc2fd043b390ee1
   ver2/mujoco/robot/edu/scene_fixed.xml:
     old: 8ecddc7407894f4b544a3ac7972e26b528b454207eb907c7dde6008d8289d6b9
-    new: 164860b042d94cce5f0c122ab05d380d16fe2da66eb01e4f1b91f91ef96ef11a
+    new: 4a425bb8e4a3c643f397abfa1d690e96d9d48c2b59abbbe28d88b9c5469124ec
   ver3/mujoco/robot/full/scene.xml:
     old: c86cd1cb0620339d5c5faba2dadd37fa0048d077f70c65eea0f5f6b07f923540
-    new: b6f41569b105c91e0c1666273aae45d5d775ca4dff0366ec8de3b68ba79eed3a
+    new: c3e939fcef04cf516c4d771930d896c3bd541f44ac8547af3de4db54aed02277
   ver3/mujoco/robot/full/scene_fixed.xml:
     old: e4bb3af41e06d5e2dc9eec2c0893ff06606837cc77669ed5b8ee5ff9a99c8cb4
-    new: da45d0fe6daabbe950640703bf4968fd4c575797921d30af29acfd92eb4120e0
+    new: cb0b1edf0fdd9529bc191c228c7aaba5b9aeeab92f5e47beb76756eccf1e6c91
   ver3/mujoco/robot/legs/scene.xml:
     old: 1c54826966ca80b2012387da015d2a8a6511095b5e842e9330f81661115bae9f
-    new: dc7e6465f48dee077a32d8347b44b5243cf152ee55a9c38bce696eafb09c2dbb
+    new: c52de2d4d115b92ba1b8e8dde907c8c83259dd1d6c2eee71c0e406defe3403e4
   ver3/mujoco/robot/legs/scene_fixed.xml:
     old: bdc93b74deaa1f49713142127fff51d13ce8aae2527dcfef7a6ec452dd440f93
-    new: 65b0490463d90abee98dcdf2c0d355a9d754ecad3b04dc9045e4b71d4cef0176
+    new: 85d3042b712d8a2aa80275b5564e4bd28c30f2e2588679d8b8bac17c7c3ef027
