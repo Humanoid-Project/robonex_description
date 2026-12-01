@@ -1,5 +1,5 @@
-asset_path: /home/polygon/humanoid_project/robonex-description/robots/ver3_description/urdf/ver3_closed_loop.urdf
-usd_dir: /home/polygon/humanoid_project/robonex-description/robots/ver3_description/usd/ver3_closed_loop
+asset_path: ../../urdf/ver3_closed_loop.urdf
+usd_dir: .
 usd_file_name: ver3_closed_loop.usd
 force_usd_conversion: true
 make_instanceable: true
