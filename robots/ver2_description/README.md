@@ -10,6 +10,7 @@ ver2_description/
 ├── config/
 │   ├── ver2_constants.json        training limits, default pose, heights, collision boxes
 │   ├── loop_closures.yaml         knee and ankle loop closures, actuated joints
+│   ├── motor_physics.yaml         armature per motor model (RobStride spec)
 │   ├── joint_names.yaml           actuated joints (generated)
 │   └── display.rviz
 ├── launch/
@@ -32,6 +33,8 @@ ver2_description/
     ├── build_closed_loop_box.py
     └── apply_physical_loops.py
 ```
+
+MJCF actuators are torque `<motor>`s (no gains): the controller applies `τ = kp·(q* − q) − kd·q̇`.
 
 The MuJoCo and Isaac models fix `neck_pitch_joint` at 0 rad.
 

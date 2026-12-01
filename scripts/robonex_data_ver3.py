@@ -1,11 +1,11 @@
 import json
 import os
 
-from robonex_common.actuators import CONTROL_GAINS_BY_JOINT
 from robonex_common.joints import MOTOR_BY_ID
-from robonex_common.motors import MOTOR_PHYSICS
 
-from model_io import CONSTANTS_PATH, VARIANT
+import yaml
+
+from model_io import CONSTANTS_PATH, MOTOR_PHYSICS_PATH, VARIANT
 
 SIDES = (("left", "l"), ("right", "r"))
 LEG_ROLES = ("hip_yaw", "hip_pitch", "hip_roll", "knee_pitch", "ankle_upper", "ankle_lower")
@@ -49,8 +49,7 @@ def motor_spec(name):
     return MOTOR_BY_ID[MOTOR_IDS[name]]
 
 
-def control_gains(name):
-    return CONTROL_GAINS_BY_JOINT[common_name(name)]
+MOTOR_PHYSICS = yaml.safe_load(open(MOTOR_PHYSICS_PATH, encoding="utf-8"))["motors"]
 
 
 def motor_physics_for(name):

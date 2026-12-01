@@ -10,6 +10,7 @@ ver3_description/
 ├── config/
 │   ├── ver3_constants.json        training limits, default pose, heights, collision boxes, motor IDs
 │   ├── loop_closures.yaml         knee and ankle loop closures, actuated joints
+│   ├── motor_physics.yaml         armature per motor model (RobStride spec)
 │   ├── joint_names.yaml           actuated joints, policy order, motor IDs (generated)
 │   └── display.rviz
 ├── launch/
@@ -36,6 +37,8 @@ ver3_description/
     ├── build_closed_loop_box.py
     └── apply_physical_loops.py
 ```
+
+MJCF actuators are torque `<motor>`s (no gains): the controller applies `τ = kp·(q* − q) − kd·q̇`.
 
 | Variant | Actuators | Upper body |
 | --- | --- | --- |

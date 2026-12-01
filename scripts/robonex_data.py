@@ -2,9 +2,9 @@ import json
 import os
 
 from robonex_common.joints import ALL_MOTORS, AUXILIARY_JOINTS
-from robonex_common.motors import MOTOR_PHYSICS
+import yaml
 
-from model_io import CONSTANTS_PATH as _CONST_PATH
+from model_io import CONSTANTS_PATH as _CONST_PATH, MOTOR_PHYSICS_PATH
 
 
 DEG = 3.141592653589793 / 180.0
@@ -19,6 +19,7 @@ UPPER_BODY_JOINTS = tuple(joint.model_name for joint in AUXILIARY_JOINTS)
 UPPER_BODY_DEFAULT_POS = CONSTANTS.get("upper_body_default_pos", {})
 
 MOTOR_MODEL_BY_JOINT = {joint.model_name: joint.motor_model for joint in ALL_MOTORS}
+MOTOR_PHYSICS = yaml.safe_load(open(MOTOR_PHYSICS_PATH, encoding="utf-8"))["motors"]
 
 
 def motor_physics_for(joint_name):

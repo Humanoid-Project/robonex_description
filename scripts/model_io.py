@@ -34,6 +34,7 @@ URDF_PATH = os.path.join(ROOT, "urdf", "%s_description.urdf" % VERSION)
 LOOPS_PATH = os.path.join(ROOT, "config", "loop_closures.yaml")
 MESH_DIR = os.path.join(ROOT, "meshes")
 CONSTANTS_PATH = os.path.join(ROOT, "config", VERSIONS[VERSION]["constants"])
+MOTOR_PHYSICS_PATH = os.path.join(ROOT, "config", "motor_physics.yaml")
 
 
 

@@ -16,7 +16,6 @@ from robonex_data import (
     UPPER_BODY_DEFAULT_POS, DEFAULT_JOINT_POS, HOME_HEIGHT, HOME_PASSIVE_JOINT_POS, MUJOCO_SPAWN_HEIGHT,
     SPAWN_HEIGHT as SPAWN_HEIGHT_ZERO, CONSTANTS,
 )
-from robonex_common.actuators import CONTROL_GAINS_BY_JOINT
 
 ROD_END_BOLT_AXIS = "y"
 ROD_END_AXES = (
@@ -231,10 +230,6 @@ def append_home_keyframe(out_path, scene_out):
         if joint_id < 0:
             raise ValueError("home pose joint not found: %s" % name)
         data.qpos[model.jnt_qposadr[joint_id]] = value
-    for actuator_id in range(model.nu):
-        joint_id = int(model.actuator_trnid[actuator_id, 0])
-        joint_name = mujoco.mj_id2name(model, mujoco.mjtObj.mjOBJ_JOINT, joint_id)
-        data.ctrl[actuator_id] = home.get(joint_name, 0.0)
     mujoco.mj_forward(model, data)
     residual = max(
         (abs(float(data.efc_pos[row])) for row in range(data.nefc)
@@ -250,8 +245,7 @@ def append_home_keyframe(out_path, scene_out):
     block = [
         "",
         "  <keyframe>",
-        '    <key name="home" qpos="%s" ctrl="%s"/>'
-        % (qpos, " ".join("%.9g" % v for v in data.ctrl)),
+        '    <key name="home" qpos="%s"/>' % qpos,
         "  </keyframe>",
     ]
 
@@ -321,9 +315,6 @@ def main():
                ' rgba="0.6 0.6 0.6 0.4" solref="%s" solimp="%s"/>'
                % (CONTACT_SOLREF, CONTACT_SOLIMP))
     out.append("    </default>")
-    out.append('    <default class="motor">')
-    out.append('      <position kp="40" kv="2"/>')
-    out.append("    </default>")
     out.append("  </default>")
     out.append("")
     out.append("  <asset>")
@@ -367,11 +358,8 @@ def main():
     out.append("  <actuator>")
     for name in actuated:
         j = joints[name]
-        kp, kv = CONTROL_GAINS_BY_JOINT[name]
-        out.append('    <position name="%s" joint="%s" ctrlrange="%s"'
-                   ' forcerange="%s" kp="%g" kv="%g" class="motor"/>'
-                   % (name.replace("_joint", ""), name, fmt((j.lower, j.upper)),
-                      fmt((-j.effort, j.effort)), kp, kv))
+        out.append('    <motor name="%s" joint="%s" ctrlrange="%s"/>'
+                   % (name.replace("_joint", ""), name, fmt((-j.effort, j.effort))))
     out.append("  </actuator>")
     out.append("")
 

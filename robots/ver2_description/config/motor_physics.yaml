@@ -1,0 +1,7 @@
+source: RobStride RS-series specification 2026-10-09 (output-side moment of inertia; rs02 p11, rs03, rs00 p3, rs05 p27, rs10p p35); friction 0 (no official value)
+motors:
+  rs00: {armature: 0.001, frictionloss: 0.0, viscous_friction: 0.0}
+  rs02: {armature: 0.0042, frictionloss: 0.0, viscous_friction: 0.0}
+  rs03: {armature: 0.02, frictionloss: 0.0, viscous_friction: 0.0}
+  rs05: {armature: 0.0007, frictionloss: 0.0, viscous_friction: 0.0}
+  rs10p: {armature: 0.00625, frictionloss: 0.0, viscous_friction: 0.0}
