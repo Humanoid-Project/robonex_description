@@ -18,27 +18,18 @@ ver3_description/
 ├── meshes/                        67 STL (zero pose: legs straight, upper arms down, elbows 90°, head forward)
 ├── urdf/
 │   ├── ver3_description.urdf      Fusion package URDF (29.711 kg, G1-format names, limits ±π)
-│   ├── ver3_full_closed_loop_mesh.urdf
-│   ├── ver3_full_closed_loop_box.urdf
-│   ├── ver3_legs_closed_loop_mesh.urdf
-│   └── ver3_legs_closed_loop_box.urdf
+│   └── ver3_closed_loop.urdf      Isaac URDF (mesh collision)
 ├── xacro/
 │   ├── robot.xacro                ver3_description.urdf with package:// mesh paths (generated)
 │   └── materials.xacro
 ├── mjcf/
-│   ├── ver3_full.xml, scene_full.xml, ver3_full_fixed.xml, scene_full_fixed.xml
-│   └── ver3_legs.xml, scene_legs.xml, ver3_legs_fixed.xml, scene_legs_fixed.xml
+│   └── ver3_full.xml, scene_full.xml, ver3_full_fixed.xml, scene_full_fixed.xml
 ├── usd/                           Isaac USD, converted locally (gitignored)
 └── scripts/
     └── apply_physical_loops.py    closes the knee and ankle loops in a converted USD
 ```
 
 MJCF actuators are torque `<motor>`s (no gains): the controller applies `τ = kp·(q* − q) − kd·q̇`.
-
-| Variant | Actuators | Upper body |
-| --- | --- | --- |
-| `full` | 24 (legs 12, arms 10, neck 2) | Position actuators held by PD |
-| `legs` | 12 legs | Arms and neck fixed at 0 rad |
 
 <br>
 
@@ -101,8 +92,8 @@ cd ~/humanoid_project/robonex-description
 conda activate isaacsim
 
 ~/IsaacLab/isaaclab.sh -p ~/IsaacLab/scripts/tools/convert_urdf.py \
-  $PWD/robots/ver3_description/urdf/ver3_full_closed_loop_mesh.urdf \
-  $PWD/robots/ver3_description/usd/ver3_full_closed_loop_mesh/ver3_full_closed_loop_mesh.usd \
+  $PWD/robots/ver3_description/urdf/ver3_closed_loop.urdf \
+  $PWD/robots/ver3_description/usd/ver3_closed_loop/ver3_closed_loop.usd \
   --joint-stiffness 40.0 --joint-damping 2.0 --headless
 ```
 
@@ -117,5 +108,5 @@ conda activate isaacsim
 ```bash
 # Example
 ~/IsaacLab/isaaclab.sh -p robots/ver3_description/scripts/apply_physical_loops.py \
-  robots/ver3_description/usd/ver3_full_closed_loop_mesh/ver3_full_closed_loop_mesh.usd --headless
+  robots/ver3_description/usd/ver3_closed_loop/ver3_closed_loop.usd --headless
 ```
