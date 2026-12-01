@@ -18,5 +18,4 @@ robots/*/scripts/
 robots/*/mjcf/*_fixed.xml
 
 # Local only: Ver.1 constants and the old -> new path map of the 2026-12 layout move
-robots/ver1_description/config/ver1_constants.json
 robots/legacy_paths.yaml

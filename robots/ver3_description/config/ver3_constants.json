@@ -18,25 +18,25 @@
   },
   "home_passive_pos": {
     "left_knee_joint": -0.35,
-    "left_knee_coupler_joint": 0.3603426410055134,
+    "left_knee_coupler_joint": 0.3603426410055138,
     "left_ankle_roll_joint": 0.0,
     "left_ankle_pitch_joint": 0.21999999999999997,
-    "left_ankle_upper_coupler_joint_x": -2.500704608067791e-06,
-    "left_ankle_upper_coupler_joint_y": 0.20723293037012616,
-    "left_ankle_upper_coupler_joint_z": 0.00019998798341764487,
-    "left_ankle_lower_coupler_joint_x": 2.72241590264528e-06,
-    "left_ankle_lower_coupler_joint_y": 0.1890280287145573,
-    "left_ankle_lower_coupler_joint_z": -0.00019158068853671604,
+    "left_ankle_upper_coupler_joint_x": -2.500704618595316e-06,
+    "left_ankle_upper_coupler_joint_y": 0.2072329303701198,
+    "left_ankle_upper_coupler_joint_z": 0.00019998798426519425,
+    "left_ankle_lower_coupler_joint_x": 2.722415903247486e-06,
+    "left_ankle_lower_coupler_joint_y": 0.1890280287145566,
+    "left_ankle_lower_coupler_joint_z": -0.00019158068857925934,
     "right_knee_joint": 0.35,
-    "right_knee_coupler_joint": 0.3603426410055134,
+    "right_knee_coupler_joint": 0.3603426410055138,
     "right_ankle_roll_joint": 0.0,
     "right_ankle_pitch_joint": 0.21999999999999997,
-    "right_ankle_upper_coupler_joint_x": 2.5007046173339056e-06,
-    "right_ankle_upper_coupler_joint_y": 0.20723293037012538,
-    "right_ankle_upper_coupler_joint_z": -0.0001999879841594417,
-    "right_ankle_lower_coupler_joint_x": -2.7224159029394966e-06,
-    "right_ankle_lower_coupler_joint_y": 0.18902802871455718,
-    "right_ankle_lower_coupler_joint_z": 0.00019158068855815763
+    "right_ankle_upper_coupler_joint_x": 2.500704621596449e-06,
+    "right_ankle_upper_coupler_joint_y": 0.20723293037011958,
+    "right_ankle_upper_coupler_joint_z": -0.00019998798449981047,
+    "right_ankle_lower_coupler_joint_x": -2.7224159011561403e-06,
+    "right_ankle_lower_coupler_joint_y": 0.18902802871455648,
+    "right_ankle_lower_coupler_joint_z": 0.00019158068843795544
   },
   "default_output_pose": {
     "hip_pitch": 0.13,
@@ -382,8 +382,8 @@
       ]
     ]
   },
-  "solve_residual_m": 1.457167719820518e-16,
-  "default_pose_contract_shift_rad": 6.661338147750939e-16,
+  "solve_residual_m": 1.5265566588595902e-15,
+  "default_pose_contract_shift_rad": 6.356026815979021e-15,
   "sole_tilt_deg_default": [
     0.0,
     0.0
