@@ -417,26 +417,6 @@
       -0.593412,
       0.472984
     ],
-    "left_shoulder_pitch_joint": [
-      -1.745329,
-      1.745329
-    ],
-    "left_shoulder_roll_joint": [
-      -0.785398,
-      0.13439
-    ],
-    "left_shoulder_yaw_joint": [
-      -0.506145,
-      0.785398
-    ],
-    "left_elbow_joint": [
-      -0.610865,
-      0.605629
-    ],
-    "left_wrist_roll_joint": [
-      -0.785398,
-      0.785398
-    ],
     "right_hip_yaw_joint": [
       -0.759218,
       0.799361
@@ -460,6 +440,26 @@
     "right_ankle_lower_joint": [
       -0.472984,
       0.593412
+    ],
+    "left_shoulder_pitch_joint": [
+      -1.745329,
+      1.745329
+    ],
+    "left_shoulder_roll_joint": [
+      -0.785398,
+      0.13439
+    ],
+    "left_shoulder_yaw_joint": [
+      -0.506145,
+      0.785398
+    ],
+    "left_elbow_joint": [
+      -0.610865,
+      0.605629
+    ],
+    "left_wrist_roll_joint": [
+      -0.785398,
+      0.785398
     ],
     "right_shoulder_pitch_joint": [
       -1.745329,
