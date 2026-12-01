@@ -11,11 +11,10 @@ __pycache__/
 /install/
 /log/
 
-# Local only (GitHub keeps the models only): generators, their requirements and intermediates
+# Local only (GitHub keeps the models only): generators and their requirements
 /scripts/
 /requirements.txt
 robots/*/scripts/
-robots/*/mjcf/*_fixed.xml
 
-# Local only: Ver.1 constants and the old -> new path map of the 2026-12 layout move
+# Local only: old -> new path map of the 2026-12 layout move
 robots/legacy_paths.yaml
