@@ -22,3 +22,6 @@ robots/ver1_description/config/ver1_constants.json
 /build/
 /install/
 /log/
+
+# Local only: old -> new path map for the 2026-12 layout move (user: not on GitHub)
+robots/legacy_paths.yaml
