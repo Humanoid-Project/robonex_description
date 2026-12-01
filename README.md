@@ -9,6 +9,16 @@ cd robonex-description
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
+
+# ROS 2 Humble (Ubuntu 22.04) workspace with the three description packages
+mkdir -p ~/ros2_ws/src && cd ~/ros2_ws/src
+ln -s ~/humanoid_project/robonex-description/robots/ver1_description .
+ln -s ~/humanoid_project/robonex-description/robots/ver2_description .
+ln -s ~/humanoid_project/robonex-description/robots/ver3_description .
+cd ~/ros2_ws
+source /opt/ros/humble/setup.bash
+colcon build
+source install/setup.bash
 ```
 
 `robonex-common` is pinned in `requirements.txt` — see [`robonex-common/setup/SETUP.md`](https://github.com/Humanoid-Project/robonex-common/blob/main/setup/SETUP.md).
@@ -21,9 +31,13 @@ pip install -r requirements.txt
 | `robots/ver1_description` | Ver.1 lower body: meshes, URDF, closed-loop MJCF and Isaac USD | [📖](robots/ver1_description/) |
 | `robots/ver2_description` | Ver.2 `edu` (Ver.2-4, measured part masses): battery and E-stop merged into `base_link`, head fixed at 0 rad, `d435_link` camera frame (24.62 kg) | [📖](robots/ver2_description/) |
 | `robots/ver3_description` | Ver.3 full body: legs as Ver.2-4, two 5-DOF arms, 2-DOF neck, head; G1-format joint names, elbows 90° at zero; MuJoCo/Isaac variants `full` (24 actuators) and `legs` (arms and neck fixed) (29.71 kg) | [📖](robots/ver3_description/) |
+| `robots/legacy_paths.yaml` | Pre-2026-12 paths (`ver3/mujoco/robot/full/scene.xml`, ...) mapped to the package paths, with the old and new MuJoCo bundle sha256 of every scene | - |
 
-Each package is a ROS 2 Humble `ament_cmake` package (`config`, `launch`, `meshes`, `urdf`, `xacro`, `mjcf`, `scripts`).
-`robots/legacy_paths.yaml` maps the pre-2026-12 paths (`ver3/mujoco/robot/full/scene.xml`, ...) to the new ones.
+```bash
+# Example
+ros2 launch ver3_description display.launch.py
+python3 -m mujoco.viewer --mjcf=robots/ver3_description/mjcf/scene_full.xml
+```
 
 <br>
 
