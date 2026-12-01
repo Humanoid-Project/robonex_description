@@ -18,13 +18,12 @@ ver2_description/
 ├── meshes/                        level-sole zero pose; battery and E-stop in base_link; simplified actuator cylinders
 ├── urdf/
 │   ├── ver2_description.urdf      Ver.2-4 edu, 24.62 kg, neck_pitch_joint revolute, d435_link camera frame
-│   ├── ver2_edu_closed_loop_mesh.urdf
-│   └── ver2_edu_closed_loop_box.urdf
+│   └── ver2_closed_loop.urdf      Isaac URDF (mesh collision)
 ├── xacro/
 │   ├── robot.xacro                ver2_description.urdf with package:// mesh paths (generated)
 │   └── materials.xacro
 ├── mjcf/
-│   └── ver2_edu.xml, scene_edu.xml, ver2_edu_fixed.xml, scene_edu_fixed.xml
+│   └── ver2_edu.xml, scene_edu.xml
 ├── usd/                           Isaac USD, converted locally (gitignored)
 └── scripts/
     └── apply_physical_loops.py    closes the knee and ankle loops in a converted USD
@@ -74,7 +73,6 @@ ros2 launch ver2_description display.launch.py
 # Example
 cd ~/humanoid_project/robonex-description
 python3 -m mujoco.viewer --mjcf=robots/ver2_description/mjcf/scene_edu.xml
-python3 -m mujoco.viewer --mjcf=robots/ver2_description/mjcf/scene_edu_fixed.xml
 ```
 
 <br>
@@ -91,8 +89,8 @@ cd ~/humanoid_project/robonex-description
 conda activate isaacsim
 
 ~/IsaacLab/isaaclab.sh -p ~/IsaacLab/scripts/tools/convert_urdf.py \
-  $PWD/robots/ver2_description/urdf/ver2_edu_closed_loop_mesh.urdf \
-  $PWD/robots/ver2_description/usd/ver2_edu_closed_loop_mesh/ver2_edu_closed_loop_mesh.usd \
+  $PWD/robots/ver2_description/urdf/ver2_closed_loop.urdf \
+  $PWD/robots/ver2_description/usd/ver2_closed_loop/ver2_closed_loop.usd \
   --joint-stiffness 40.0 --joint-damping 2.0 --headless
 ```
 
@@ -107,5 +105,5 @@ conda activate isaacsim
 ```bash
 # Example
 ~/IsaacLab/isaaclab.sh -p robots/ver2_description/scripts/apply_physical_loops.py \
-  robots/ver2_description/usd/ver2_edu_closed_loop_mesh/ver2_edu_closed_loop_mesh.usd --headless
+  robots/ver2_description/usd/ver2_closed_loop/ver2_closed_loop.usd --headless
 ```

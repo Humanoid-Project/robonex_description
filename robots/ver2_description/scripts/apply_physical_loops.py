@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Add RoboNex's physical ankle and knee closed-loop constraints to a USD.
 
-Convert ``urdf/ver2_edu_closed_loop_mesh.urdf`` (or the
-``closed_loop_box`` counterpart) with fixed joints left unmerged, then
+Convert ``urdf/ver2_closed_loop.urdf``
+with fixed joints left unmerged, then
 run this script once.  The imported open articulation tree is completed with:
 
 * four D6 ankle crank-to-coupler rod ends (translations locked, rotX/rotZ
