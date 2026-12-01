@@ -23,18 +23,9 @@ ver1_description/
 │   └── materials.xacro
 ├── mjcf/
 │   └── ver1.xml, scene.xml, ver1_fixed.xml, scene_fixed.xml
-├── usd/
-│   ├── robonex_closed_loop_mesh/  committed Isaac USD (record)
-│   └── robonex_closed_loop_box/
-└── scripts/
-    ├── model_io.py
-    ├── robonex_data.py
-    ├── build_mjcf.py
-    ├── build_isaac_urdf.py
-    ├── build_closed_loop_mesh.py
-    ├── build_closed_loop_box.py
-    ├── apply_physical_loops.py
-    └── load_robonex.py
+└── usd/
+    ├── robonex_closed_loop_mesh/  committed Isaac USD (record)
+    └── robonex_closed_loop_box/
 ```
 
 <br>
@@ -71,67 +62,6 @@ ros2 launch ver1_description display.launch.py
 
 <br>
 
-## Generate
-
-### `scripts/build_mjcf.py`
-
-| Command | Option | Default | Description |
-| --- | --- | --- | --- |
-| - | `--fixed-base` | Off | Weld the base in mid-air so the legs swing free |
-
-```bash
-# Example
-cd ~/humanoid_project/robonex-description
-.venv/bin/python -I robots/ver1_description/scripts/build_mjcf.py
-.venv/bin/python -I robots/ver1_description/scripts/build_mjcf.py --fixed-base
-```
-
-| Output | Description |
-| --- | --- |
-| `mjcf/ver1.xml`, `mjcf/scene.xml` | No option |
-| `mjcf/ver1_fixed.xml`, `mjcf/scene_fixed.xml` | `--fixed-base` |
-
-<br>
-
-### `scripts/build_isaac_urdf.py`
-
-| Command | Option | Default | Description |
-| --- | --- | --- | --- |
-| - | `--collision` | `mesh` | Collision geometry source (`mesh`, `box`) |
-
-```bash
-# Example
-.venv/bin/python -I robots/ver1_description/scripts/build_isaac_urdf.py --collision mesh
-.venv/bin/python -I robots/ver1_description/scripts/build_isaac_urdf.py --collision box
-```
-
-| Output | Description |
-| --- | --- |
-| `urdf/ver1_closed_loop_<collision>.urdf` | Isaac URDF for the collision |
-
-<br>
-
-### `scripts/build_closed_loop_<collision>.py`
-
-```bash
-# Example
-.venv/bin/python -I robots/ver1_description/scripts/build_closed_loop_mesh.py
-.venv/bin/python -I robots/ver1_description/scripts/build_closed_loop_box.py
-```
-
-<br>
-
-### `scripts/ros_package.py`
-
-Repo-root [`scripts/`](../../#scripts).
-
-```bash
-# Example
-.venv/bin/python -I scripts/ros_package.py --version ver1
-```
-
-<br>
-
 ## MuJoCo
 
 ```bash
@@ -139,56 +69,4 @@ Repo-root [`scripts/`](../../#scripts).
 cd ~/humanoid_project/robonex-description
 python3 -m mujoco.viewer --mjcf=robots/ver1_description/mjcf/scene.xml
 python3 -m mujoco.viewer --mjcf=robots/ver1_description/mjcf/scene_fixed.xml
-```
-
-<br>
-
-## Isaac
-
-### `convert_urdf.py`
-
-`conda activate isaacsim` assumes an Isaac Lab conda env named `isaacsim`.
-
-```bash
-# Example
-cd ~/humanoid_project/robonex-description
-conda activate isaacsim
-
-~/IsaacLab/isaaclab.sh -p ~/IsaacLab/scripts/tools/convert_urdf.py \
-  $PWD/robots/ver1_description/urdf/ver1_closed_loop_mesh.urdf \
-  $PWD/robots/ver1_description/usd/robonex_closed_loop_mesh/robonex_closed_loop_mesh.usd \
-  --joint-stiffness 40.0 --joint-damping 2.0 --headless
-```
-
-<br>
-
-### `scripts/apply_physical_loops.py`
-
-| Command | Option | Default | Description |
-| --- | --- | --- | --- |
-| - | `usd_path` | `Required` | USD to close the loops in |
-
-```bash
-# Example
-~/IsaacLab/isaaclab.sh -p robots/ver1_description/scripts/apply_physical_loops.py \
-  robots/ver1_description/usd/robonex_closed_loop_mesh/robonex_closed_loop_mesh.usd --headless
-```
-
-<br>
-
-### `scripts/load_robonex.py`
-
-| Command | Option | Default | Description |
-| --- | --- | --- | --- |
-| - | `--collision` | `mesh` | Variant collision (`mesh`, `box`) |
-| - | `--spawn-height` | `1.085` | Spawn height (m) |
-| - | `--headless` | Off | Run without the viewport |
-
-```bash
-# Example
-cd ~/humanoid_project/robonex-description
-conda activate isaacsim
-
-~/IsaacLab/isaaclab.sh -p robots/ver1_description/scripts/load_robonex.py --collision mesh
-~/IsaacLab/isaaclab.sh -p robots/ver1_description/scripts/load_robonex.py --collision box
 ```

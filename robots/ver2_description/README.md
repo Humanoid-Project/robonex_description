@@ -27,11 +27,7 @@ ver2_description/
 │   └── ver2_edu.xml, scene_edu.xml, ver2_edu_fixed.xml, scene_edu_fixed.xml
 ├── usd/                           Isaac USD, converted locally (gitignored)
 └── scripts/
-    ├── build_mjcf.py
-    ├── build_isaac_urdf.py
-    ├── build_closed_loop_mesh.py
-    ├── build_closed_loop_box.py
-    └── apply_physical_loops.py
+    └── apply_physical_loops.py    closes the knee and ankle loops in a converted USD
 ```
 
 MJCF actuators are torque `<motor>`s (no gains): the controller applies `τ = kp·(q* − q) − kd·q̇`.
@@ -68,97 +64,6 @@ colcon build --packages-select ver2_description
 # Example
 source ~/ros2_ws/install/setup.bash
 ros2 launch ver2_description display.launch.py
-```
-
-<br>
-
-## Generate
-
-### `scripts/model_tools.py`
-
-Repo-root [`scripts/`](../../#scripts), run with `--version ver2`. Order: `build` → `build_mjcf.py --fixed-base` →
-`constants` → `build_mjcf.py` → `build_isaac_urdf.py` → `loops`, `check`, `limits`.
-
-```bash
-# Example
-cd ~/humanoid_project/robonex-description
-
-.venv/bin/python -I scripts/model_tools.py --version ver2 build --package "$HOME/Downloads/new4_urdf"
-.venv/bin/python -I robots/ver2_description/scripts/build_mjcf.py --variant edu --fixed-base
-.venv/bin/python -I scripts/model_tools.py --version ver2 constants
-
-# first build without ver2_constants.json
-.venv/bin/python -I scripts/model_tools.py --version ver2 constants --seed-limits-only
-
-# checks
-.venv/bin/python -I scripts/model_tools.py --version ver2 loops --pose home
-.venv/bin/python -I scripts/model_tools.py --version ver2 check
-.venv/bin/python -I scripts/model_tools.py --version ver2 limits --variant edu
-```
-
-| Output | Description |
-| --- | --- |
-| `meshes/`, `config/loop_closures.yaml`, `urdf/ver2_description.urdf` | `build` |
-| `config/ver2_constants.json` | `constants` |
-
-<br>
-
-### `scripts/build_mjcf.py`
-
-| Command | Option | Default | Description |
-| --- | --- | --- | --- |
-| - | `--variant` | `edu` | Model variant (`edu`) |
-| - | `--fixed-base` | Off | Weld the base in mid-air so the legs swing free |
-
-```bash
-# Example
-.venv/bin/python -I robots/ver2_description/scripts/build_mjcf.py --variant edu
-.venv/bin/python -I robots/ver2_description/scripts/build_mjcf.py --variant edu --fixed-base
-```
-
-| Output | Description |
-| --- | --- |
-| `mjcf/ver2_edu.xml`, `mjcf/scene_edu.xml` | No option |
-| `mjcf/ver2_edu_fixed.xml`, `mjcf/scene_edu_fixed.xml` | `--fixed-base` |
-
-<br>
-
-### `scripts/build_isaac_urdf.py`
-
-| Command | Option | Default | Description |
-| --- | --- | --- | --- |
-| - | `--variant` | `edu` | Model variant (`edu`) |
-| - | `--collision` | `mesh` | Collision geometry source (`mesh`, `box`) |
-
-```bash
-# Example
-.venv/bin/python -I robots/ver2_description/scripts/build_isaac_urdf.py --variant edu --collision mesh
-.venv/bin/python -I robots/ver2_description/scripts/build_isaac_urdf.py --variant edu --collision box
-```
-
-| Output | Description |
-| --- | --- |
-| `urdf/ver2_edu_closed_loop_<collision>.urdf` | Isaac URDF for the collision |
-
-<br>
-
-### `scripts/build_closed_loop_<collision>.py`
-
-```bash
-# Example
-.venv/bin/python -I robots/ver2_description/scripts/build_closed_loop_mesh.py --variant edu
-.venv/bin/python -I robots/ver2_description/scripts/build_closed_loop_box.py --variant edu
-```
-
-<br>
-
-### `scripts/ros_package.py`
-
-Repo-root [`scripts/`](../../#scripts).
-
-```bash
-# Example
-.venv/bin/python -I scripts/ros_package.py --version ver2
 ```
 
 <br>

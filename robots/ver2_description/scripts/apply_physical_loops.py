@@ -35,10 +35,12 @@ from pxr import Gf, Sdf, Usd, UsdPhysics
 
 HERE = os.path.dirname(os.path.realpath(__file__))
 ROOT = os.path.dirname(HERE)
-os.environ["ROBONEX_VERSION"] = os.path.basename(ROOT).removesuffix("_description")
-sys.path.insert(0, os.path.join(ROOT, "..", "..", "scripts"))
+import yaml
 
-from model_io import load_loops
+
+def load_loops():
+    with open(os.path.join(ROOT, "config", "loop_closures.yaml"), encoding="utf-8") as f:
+        return yaml.safe_load(f)
 
 
 IDENTITY = Gf.Quatf(1.0, 0.0, 0.0, 0.0)

@@ -25,3 +25,10 @@ robots/ver1_description/config/ver1_constants.json
 
 # Local only: old -> new path map for the 2026-12 layout move (user: not on GitHub)
 robots/legacy_paths.yaml
+
+# Local only (user, 2026-12-01: GitHub keeps the models only): generators and their requirements
+/scripts/
+/requirements.txt
+robots/*/scripts/*
+!robots/ver2_description/scripts/apply_physical_loops.py
+!robots/ver3_description/scripts/apply_physical_loops.py
