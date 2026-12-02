@@ -18,25 +18,25 @@
   },
   "home_passive_pos": {
     "left_knee_joint": -0.35,
-    "left_knee_coupler_joint": 0.3603426410055138,
+    "left_knee_coupler_joint": 0.3603426410055139,
     "left_ankle_roll_joint": 0.0,
     "left_ankle_pitch_joint": 0.21999999999999997,
-    "left_ankle_upper_coupler_joint_x": -2.500704573140302e-06,
-    "left_ankle_upper_coupler_joint_y": 0.20723293037012333,
-    "left_ankle_upper_coupler_joint_z": 0.00019998798062391057,
-    "left_ankle_lower_coupler_joint_x": 2.722415902971584e-06,
-    "left_ankle_lower_coupler_joint_y": 0.18902802871455643,
-    "left_ankle_lower_coupler_joint_z": -0.00019158068855995475,
+    "left_ankle_upper_coupler_joint_x": -2.500704635633177e-06,
+    "left_ankle_upper_coupler_joint_y": 0.2072329303701174,
+    "left_ankle_upper_coupler_joint_z": 0.0001999879856255869,
+    "left_ankle_lower_coupler_joint_x": 2.722415898430653e-06,
+    "left_ankle_lower_coupler_joint_y": 0.18902802871455615,
+    "left_ankle_lower_coupler_joint_z": -0.00019158068824386373,
     "right_knee_joint": 0.35,
-    "right_knee_coupler_joint": 0.3603426410055138,
+    "right_knee_coupler_joint": 0.3603426410055139,
     "right_ankle_roll_joint": 0.0,
     "right_ankle_pitch_joint": 0.21999999999999997,
-    "right_ankle_upper_coupler_joint_x": 2.500704599692252e-06,
-    "right_ankle_upper_coupler_joint_y": 0.20723293037012352,
-    "right_ankle_upper_coupler_joint_z": -0.00019998798274862802,
-    "right_ankle_lower_coupler_joint_x": -2.7224159007354415e-06,
-    "right_ankle_lower_coupler_joint_y": 0.18902802871455654,
-    "right_ankle_lower_coupler_joint_z": 0.00019158068840769799
+    "right_ankle_upper_coupler_joint_x": 2.5007046315419368e-06,
+    "right_ankle_upper_coupler_joint_y": 0.20723293037012067,
+    "right_ankle_upper_coupler_joint_z": -0.00019998798529411135,
+    "right_ankle_lower_coupler_joint_x": -2.722415900722158e-06,
+    "right_ankle_lower_coupler_joint_y": 0.18902802871455704,
+    "right_ankle_lower_coupler_joint_z": 0.0001915806884067636
   },
   "default_output_pose": {
     "hip_pitch": 0.13,
@@ -215,12 +215,12 @@
     ],
     "base_link": [
       [
-        0.2702,
+        0.2701,
         0.2597,
         0.4339
       ],
       [
-        -0.0453,
+        -0.0452,
         0.0001,
         0.059
       ]
@@ -382,15 +382,15 @@
       ]
     ]
   },
-  "solve_residual_m": 1.5265566588595902e-15,
-  "default_pose_contract_shift_rad": 6.328271240363392e-15,
+  "solve_residual_m": 1.817990202823694e-15,
+  "default_pose_contract_shift_rad": 7.494005416219807e-15,
   "sole_tilt_deg_default": [
     0.0,
     0.0
   ],
   "variant_mass_kg": {
-    "full": 29.711,
-    "legs": 29.711
+    "full": 29.403,
+    "legs": 29.403
   },
   "provisional_limits": {
     "left_hip_yaw_joint": [
@@ -490,7 +490,7 @@
       0.591667
     ]
   },
-  "provisional_limits_note": "robonex_sdk_py 3.2.0 command limits by motor ID (robot.joints): legs = the Ver.2-4 command limits (common 2.4.0, 2026-11-18; the legs of ver3 are identical to ver2); the inward sides of shoulder roll and shoulder yaw, the elbow and neck pitch = the CAD self-collision-free ranges without margin (user 2026-11-29; single-joint first contact of the exact STL surfaces, others at 0; elbow down limited to 35 deg for the arm swung back; coupled contacts and grazing edges: robonex-common CHANGELOG 2.8.0), not measured on the robot; the outward sides of shoulder roll and yaw (+-45), shoulder pitch +-100, wrist roll +-45 and neck yaw +-30 deg stay placeholders (parent-child stops not modelled)",
+  "provisional_limits_note": "robonex_sdk_py 3.3.0 command limits by motor ID (robot.joints): legs = the Ver.2-4 command limits (common 2.4.0, 2026-11-18; the legs of ver3 are identical to ver2); the inward sides of shoulder roll and shoulder yaw, the elbow and neck pitch = the CAD self-collision-free ranges without margin (user 2026-11-29; single-joint first contact of the exact STL surfaces, others at 0; elbow down limited to 35 deg for the arm swung back; coupled contacts and grazing edges: robonex-common CHANGELOG 2.8.0), not measured on the robot; the outward sides of shoulder roll and yaw (+-45), shoulder pitch +-100, wrist roll +-45 and neck yaw +-30 deg stay placeholders (parent-child stops not modelled)",
   "upper_body_limits_note": "variant full: arms and neck are actuated position joints (common placeholder gains), the walking policy may hold them at upper_body_default_pos; variant legs: arms and neck fixed at 0 rad. Axes follow the Fusion package (WORK_ORDER 5.3) and are not checked on the robot",
   "upper_body_default_pos": {
     "left_shoulder_pitch_joint": 0.0,
