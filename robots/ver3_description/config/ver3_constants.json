@@ -490,8 +490,8 @@
       0.680678
     ]
   },
-  "provisional_limits_note": "robonex_sdk_py 3.4.0 command limits by motor ID (robot.joints): legs = the Ver.2-4 command limits (common 2.4.0, 2026-11-18; the legs of ver3 are identical to ver2); arms and neck = the mechanical ranges measured on the robot by hand scan (2026-12-03, one scan, left arm and neck; journal 2026-12-03_arm-joint-limits-and-signs): arms 5 deg inside the measured left-arm stops, right arm mirrored, wrists +-180 and neck yaw +-90 / pitch -15..+39 deg by user decision; single-joint ranges, not a collision-free box (arm poses inside them can touch the body)",
-  "upper_body_limits_note": "variant full: arms and neck are actuated position joints (common placeholder gains), the walking policy may hold them at upper_body_default_pos; variant legs: arms and neck fixed at 0 rad. Axes follow the Fusion package (WORK_ORDER 5.3); the ten arm axes match the robot (sign check 2026-12-03), the neck axes are not checked",
+  "provisional_limits_note": "robonex_sdk_py 3.5.0 command limits by motor ID (robot.joints): legs = the Ver.2-4 command limits (common 2.4.0, 2026-11-18; the legs of ver3 are identical to ver2); arms and neck = the mechanical ranges measured on the robot by hand scan (2026-12-03, one scan, left arm and neck; journal 2026-12-03_arm-joint-limits-and-signs): arms 5 deg inside the measured left-arm stops, right arm mirrored, wrists +-180 and neck yaw +-90 / pitch -15..+39 deg by user decision; single-joint ranges, not a collision-free box (arm poses inside them can touch the body)",
+  "upper_body_limits_note": "variant full: arms and neck are actuated position joints (common placeholder gains), the walking policy may hold them at upper_body_default_pos; variant legs: arms and neck fixed at 0 rad. Axes follow the Fusion package (WORK_ORDER 5.3) except neck yaw: its axis is 0 0 -1 (+ turns the head to the robot's right) to match motor 26 (hand check 2026-12-03); the ten arm axes and neck pitch match the robot (sign checks 2026-12-03)",
   "upper_body_default_pos": {
     "left_shoulder_pitch_joint": 0.0,
     "left_shoulder_roll_joint": 0.0,

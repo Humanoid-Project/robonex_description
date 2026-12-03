@@ -1663,7 +1663,7 @@
         <parent link="base_link"/>
         <child link="neck_yaw_link"/>
         <origin xyz="0.009361 0.000086 0.272892" rpy="0 0 0"/>
-        <axis xyz="0 0 1"/>
+        <axis xyz="0 0 -1"/>
         <!-- RS05 ID26 : limit -180 ~ +180 deg placeholder (command limits in robonex_sdk_py robot.joints); effort/velocity = robonex_sdk_py robstride.specs PEAK_TORQUE / NO_LOAD_SPEED -->
         <limit lower="-3.141593" upper="3.141593" effort="5.5" velocity="50.3"/>
         <dynamics damping="0.0" friction="0.0"/>
